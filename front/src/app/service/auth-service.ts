@@ -32,6 +32,6 @@ export class AuthServiceImpl implements AuthService {
 
   getUser(): string {
     const token = this.keycloak.tokenParsed as KeycloakTokenParsed;
-    return 'token.name';
+    return token['name']?? 'Usuario'
   }
 }

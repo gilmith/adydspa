@@ -7,12 +7,14 @@
         @if(showButtons()){
                 <div class="mb-3">
                     <p>{{description()}}</p>
-                    <button type="button" class="btn btn-primary" (click)="edit(id())">
-                        edit
-                    </button>
-                    <button type="button" class="btn btn-danger" (click)="onDelete(id())">
-                        Borrar
-                    </button>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-primary" (click)="edit(id())">
+                            edit
+                        </button>
+                        <button type="button" class="btn btn-danger" (click)="onDelete(id())">
+                            Borrar
+                        </button>
+                    </div>
                 </div>
         }
     </div>
