@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Carouselinner } from './carouselinner';
+import { AdydCampaignSummary } from './adyd-campaign-summary';
 
-describe('Carouselinner', () => {
-  let component: Carouselinner;
-  let fixture: ComponentFixture<Carouselinner>;
+describe('AdydCampaignSummary', () => {
+  let component: AdydCampaignSummary;
+  let fixture: ComponentFixture<AdydCampaignSummary>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Carouselinner],
+      imports: [AdydCampaignSummary],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Carouselinner);
+    fixture = TestBed.createComponent(AdydCampaignSummary);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
