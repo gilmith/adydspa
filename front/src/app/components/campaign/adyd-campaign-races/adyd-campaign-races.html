@@ -1,5 +1,21 @@
 @if (!raceData()?.all || !raceData()?.raceByCampaignId) {
   <adyd-spinner />
 } @else {
-  <pre>{{ raceData() | json }}</pre>
+  <div class="container">
+    <div class="row">
+      <div class="col-6">
+        <h1>Razas disponibles</h1>
+        @for (allRaceItem of this.allChips(); track $index;){
+          <adyd-chip [adydChipItemInputSignal]="allRaceItem" (outputSignal)="alterList($event)" )></adyd-chip>
+        }
+      </div>
+      <div class="col-6">
+        <h1>Razas en la campaña {{raceData()?.raceByCampaignId?.campaignName}}</h1>
+        @for (allRaceItem of raceChips(); track $index;){
+          <adyd-chip [adydChipItemInputSignal]="allRaceItem" (outputSignal)="alterList($event)"></adyd-chip>
+        }
+      </div>
+    </div>
+  </div>
+
 }
