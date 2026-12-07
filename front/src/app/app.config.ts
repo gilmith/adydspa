@@ -18,6 +18,8 @@ import {AuthServiceImpl} from './service/auth-service';
 import {CampaignGateway} from './service/campaign/campaign.gateway';
 import {CampaignApiGateway} from './service/campaign/campaign-api.gateway';
 import {CampaignFormAdapter} from './service/campaign/campaign-form.adapter';
+import {RacesGateway} from './service/races/races.gateway';
+import {RaceApiGateway} from './service/races/race-api.gateway';
 
 
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
@@ -56,5 +58,6 @@ export const appConfig: ApplicationConfig = {
     {provide: AUTH_SERVICE, useClass: AuthServiceImpl},
     {provide: API_APPLICATIONS, useClass: CampaignFormAdapter},
     {provide: CampaignGateway, useClass: CampaignApiGateway},
+    {provide: RacesGateway, useClass: RaceApiGateway},
   ]
 };

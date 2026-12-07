@@ -1,8 +1,12 @@
+import {RaceModel} from '../races/races.model';
+
 export interface Campaign {
   id: number;
   name: string;
   description?: string;
   imageUrl?: string;
+  lastUpdate: Date;
+  lastUpdater: string;
 }
 
 export interface CampaignPage {
@@ -28,4 +32,9 @@ export interface UpdateCampaignInput {
   name?: string;
   description?: string;
   image?: Blob;
+}
+
+export interface CampaignRaceModel {
+  campaignName: string;
+  races: RaceModel[]
 }

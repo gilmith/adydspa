@@ -1,0 +1,5 @@
+@if (!raceData()?.all || !raceData()?.raceByCampaignId) {
+  <adyd-spinner />
+} @else {
+  <pre>{{ raceData() | json }}</pre>
+}
