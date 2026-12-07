@@ -4,6 +4,6 @@
     </adyd-campaign-summary>
   </ng-template>
   <ng-template adydTab title="Races">
-    <adyd-campaign-races [raceData]="this.raceDataSignal()"></adyd-campaign-races>
+    <adyd-campaign-races [raceData]="this.raceDataSignal()" [campaignId]="this.campaign().id"></adyd-campaign-races>
   </ng-template>
 </adyd-nav-tab>

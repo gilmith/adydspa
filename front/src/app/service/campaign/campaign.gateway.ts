@@ -23,4 +23,8 @@ export abstract class CampaignGateway {
   abstract delete(id: number): Observable<void>;
 
   abstract getRaceByCampaignId(id: number): Observable<CampaignRaceModel>;
+
+  abstract addRaceToCampaign(idCampaign: number, idRace: number): Observable<void>;
+
+  abstract delRaceToCampaign(idCampaign: number, idRace: number): Observable<void>;
 }

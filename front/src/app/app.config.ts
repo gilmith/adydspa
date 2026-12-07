@@ -58,6 +58,6 @@ export const appConfig: ApplicationConfig = {
     {provide: AUTH_SERVICE, useClass: AuthServiceImpl},
     {provide: API_APPLICATIONS, useClass: CampaignFormAdapter},
     {provide: CampaignGateway, useClass: CampaignApiGateway},
-    {provide: RacesGateway, useClass: RaceApiGateway},
+    {provide: RacesGateway, useClass: RaceApiGateway}
   ]
 };

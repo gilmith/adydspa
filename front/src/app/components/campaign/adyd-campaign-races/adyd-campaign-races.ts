@@ -1,10 +1,12 @@
-import {Component, effect, input, signal} from '@angular/core';
+import {Component, effect, inject, input, signal} from '@angular/core';
 import {AdydSpinner} from '../../../../../.yalc/components/projects/components/src/lib/adyd-spinner/adyd-spinner';
 import {RaceAndRaceCampaign, RaceModel} from '../../../service/races/races.model';
 import {AdydChip} from '../../../../../.yalc/components/projects/components/src/lib/adyd-chip/adyd-chip';
 import {AdydChipItem} from '../../../../../.yalc/components/projects/components/src/lib/model/adyd-chip-item';
 import {FormsModule} from '@angular/forms';
 import {CampaignRaceModel} from '../../../service/campaign/campaign.model';
+import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/add-race-to-campaign.interactor';
+import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/del-race-to-campaing.interactor.ts';
 
 @Component({
   imports: [
@@ -19,10 +21,14 @@ import {CampaignRaceModel} from '../../../service/campaign/campaign.model';
 export class AdydCampaignRaces {
 
   public raceData = input.required<RaceAndRaceCampaign|null>();
+  public campaignId = input.required<number>();
   public allChips = signal<AdydChipItem[]>([]);
   public raceChips = signal<AdydChipItem[]>([]);
   private allItemsBck?: RaceModel[];
   private raceItemsBck?: CampaignRaceModel;
+  private readonly addRaceToCampaignInteractor = inject(AddRaceToCampaignInteractor);
+  private readonly delRaceToCampaignInteractor = inject(DelRaceToCampaignInteractor);
+
   constructor() {
     effect(() => {
       const data = this.raceData();
@@ -65,13 +71,29 @@ export class AdydCampaignRaces {
   }
 
   protected updateCampaignRaces() {
-    console.log(this.allChips());
-    if(this.raceItemsBck?.races){
-      // Extraer IDs de los chips actuales
-      const chipIdsSet = new Set(this.allChips().map(chip => chip.id));
-      // Filtrar las razas del backup que NO están en los chips actuales
-      const newRaces = this.raceItemsBck.races.filter(race => !chipIdsSet.has(race.id));
-      console.log("Nuevas razas encontradas:", newRaces);
+    const originalIds = new Set(
+      this.raceItemsBck?.races.map(race => race.id) ?? []
+    );
+    const currentIds = new Set(
+      this.raceChips().map(chip => chip.id)
+    );
+    // Razas añadidas desde que se cargaron los datos
+    const added = this.raceChips().filter(
+      chip => !originalIds.has(chip.id)
+    );
+    // Razas eliminadas desde que se cargaron los datos
+    const removed = this.raceItemsBck?.races.filter(
+      race => !currentIds.has(race.id)
+    ) ?? [];
+    if(added.length > 0) {
+      added.forEach(race => {
+        this.addRaceToCampaignInteractor.execute(this.campaignId(), race.id);
+      })
+    }
+    if(removed.length > 0) {
+      removed.forEach(race => {
+        this.delRaceToCampaignInteractor.execute(this.campaignId(),race.id);
+      })
     }
   }
 }

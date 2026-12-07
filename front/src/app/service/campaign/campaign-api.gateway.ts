@@ -1,5 +1,5 @@
 import {inject, input, Service} from '@angular/core';
-import {map, Observable} from 'rxjs';
+import {map, Observable, of} from 'rxjs';
 import {
   CampaignControllerService,
   CampaignDto, CampaignRaceDto, RaceDto,
@@ -59,6 +59,14 @@ export class CampaignApiGateway extends CampaignGateway {
       .pipe(map(dto => this.toCampaignRaceModel(dto)));
   }
 
+  addRaceToCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.addRaceInCampaign(idCampaign, idRace, API_VERSION);
+  }
+
+  delRaceToCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.deleteRaceInCampaign(idCampaign, idRace, API_VERSION);
+  }
+
   private toPage(dto: PaginatedDto): CampaignPage {
     return {
       page: dto.page,
@@ -97,4 +105,6 @@ export class CampaignApiGateway extends CampaignGateway {
       }))
     };
   }
+
+
 }
