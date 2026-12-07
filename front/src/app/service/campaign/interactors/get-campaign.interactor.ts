@@ -9,7 +9,7 @@ export class GetCampaignInteractor {
   private readonly gateway = inject(CampaignGateway);
 
   execute(id: number): Observable<Campaign> {
-    if (!Number.isFinite(id) || id <= 0) {
+    if (!Number.isFinite(id) || id < 0) {
       throw new Error(`Identificador de campaña inválido: ${id}`);
     }
     return this.gateway.getById(id);

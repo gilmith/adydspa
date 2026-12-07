@@ -1,17 +1,18 @@
-import {inject, Service} from '@angular/core';
-import {map, Observable} from 'rxjs';
+import {inject, input, Service} from '@angular/core';
+import {map, Observable, of} from 'rxjs';
 import {
   CampaignControllerService,
-  CampaignDto,
+  CampaignDto, CampaignRaceDto, RaceDto,
   PaginatedDto
 } from 'adydspa-api-client';
 import {CampaignGateway} from './campaign.gateway';
 import {
   Campaign,
-  CampaignPage,
+  CampaignPage, CampaignRaceModel,
   CreateCampaignInput,
   UpdateCampaignInput
 } from './campaign.model';
+import {RaceModel} from '../races/races.model';
 
 const API_VERSION = '2.0';
 
@@ -53,6 +54,19 @@ export class CampaignApiGateway extends CampaignGateway {
       .pipe(map(() => undefined));
   }
 
+  getRaceByCampaignId(id: number): Observable<CampaignRaceModel> {
+    return this.api.getRaceByCampaignId(id, API_VERSION)
+      .pipe(map(dto => this.toCampaignRaceModel(dto)));
+  }
+
+  addRaceToCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.addRaceInCampaign(idCampaign, idRace, API_VERSION);
+  }
+
+  delRaceToCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.deleteRaceInCampaign(idCampaign, idRace, API_VERSION);
+  }
+
   private toPage(dto: PaginatedDto): CampaignPage {
     return {
       page: dto.page,
@@ -67,7 +81,30 @@ export class CampaignApiGateway extends CampaignGateway {
       id: dto.id,
       name: dto.name,
       description: dto.description,
-      imageUrl: dto.fileStoreUrl
+      imageUrl: dto.fileStoreUrl,
+      lastUpdate: this.getLastUpdate(dto.lastUpdate),
+      lastUpdater: dto.lastUpdater?? ''
     };
   }
+
+  private getLastUpdate(lastUpdate: string | undefined) : Date {
+    if (lastUpdate) {
+      return new Date(lastUpdate);
+    }
+    return new Date();
+  }
+
+  private toCampaignRaceModel(dto: CampaignRaceDto): CampaignRaceModel {
+    return {
+      campaignName: dto.campaign,
+      races: dto.races.map((race: RaceDto) => ({
+        id: race.id,
+        name: race.name,
+        lastUpdate: this.getLastUpdate(race.lastUpdate),
+        lastUpdater: race.lastUpdater ?? ''
+      }))
+    };
+  }
+
+
 }
