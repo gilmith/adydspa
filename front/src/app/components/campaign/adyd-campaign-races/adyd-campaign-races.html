@@ -1,6 +1,7 @@
 @if (!raceData()?.all || !raceData()?.raceByCampaignId) {
   <adyd-spinner />
 } @else {
+  <form (ngSubmit)="updateCampaignRaces()">
   <div class="container">
     <div class="row">
       <div class="col-6">
@@ -17,5 +18,14 @@
       </div>
     </div>
   </div>
+    <div class="row justify-content-between align-items-center mt-4">
+      <div class="col-6 text-center">
+        <button type="button" title="edit" class="adnd-btn-parchment">Reset</button>
+      </div>
+      <div class="col-6 text-center">
+        <button type="submit" title="save" class="adnd-btn-gold">Save</button>
+      </div>
+    </div>
+  </form>
 
 }
