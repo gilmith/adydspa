@@ -1,14 +1,12 @@
 import {Component, computed, inject, input, signal} from '@angular/core';
 import {RouterModule} from '@angular/router';
-import {AdydForm} from '../../../../../.yalc/components/projects/components/src/lib/adyd-form/adyd-form';
-import {
-  AdydImgEditable
-} from '../../../../../.yalc/components/projects/components/src/lib/adyd-img-editable/adyd-img-editable';
+
 import {FormlyFieldConfig, FormlyModule} from "@ngx-formly/core";
 import {Campaign, UpdateCampaignInput} from '../../../service/campaign/campaign.model';
 import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {CampaignGateway} from '../../../service/campaign/campaign.gateway';
 import {DatePipe} from '@angular/common';
+import {AdydForm, AdydImgEditable} from '@gilmith/components';
 
 @Component({
   imports: [

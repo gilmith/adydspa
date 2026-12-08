@@ -4,6 +4,7 @@ import {RaceModel, RacePage} from './races.model';
 import {PaginatedDto, RaceControllerService, RaceDto} from 'adydspa-api-client';
 import {inject, Service} from '@angular/core';
 import {map} from 'rxjs';
+import {getLastUpdate} from '../campaign/interactors/utils';
 
 const API_VERSION = '2.0';
 @Service()
@@ -25,15 +26,8 @@ export class RaceApiGateway implements RacesGateway {
     return {
       id: dto.id,
       name: dto.name,
-      lastUpdate: this.getLastUpdate(dto.lastUpdate),
+      lastUpdate: getLastUpdate(dto.lastUpdate),
       lastUpdater: dto.lastUpdater?? ''
     };
-  }
-
-  private getLastUpdate(lastUpdate: string | undefined) : Date {
-    if (lastUpdate) {
-      return new Date(lastUpdate);
-    }
-    return new Date();
   }
 }

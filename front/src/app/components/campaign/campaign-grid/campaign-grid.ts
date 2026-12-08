@@ -1,7 +1,7 @@
 import {Component, computed, ElementRef, input, signal, viewChild} from '@angular/core';
-import {AdydCard} from '../../../../../.yalc/components/projects/components/src/lib/adyd-card/adyd-card';
+import {AdydCard} from '@gilmith/components';
 import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
-import {CardItem} from '../../../../../.yalc/components/projects/components/src/lib/model/card-item';
+import {CardItem} from '@gilmith/components';
 import {CampaignPage} from '../../../service/campaign/campaign.model';
 
 @Component({

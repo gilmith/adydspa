@@ -31,6 +31,10 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+# Infigraph and Claude
+.infigraph
+.claude
+
 #yalc
 .yalc/
 yalc.lock
@@ -39,4 +43,4 @@ front/.infigraph
 front/.vscode
 front/.claude
 ./.infigraph
-front/package-lock.json
+package-lock.json

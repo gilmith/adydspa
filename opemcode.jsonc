@@ -1,0 +1,120 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "instructions": [
+    "./AGENTS.md"
+  ],
+
+  "model": "local-llm/qwen35-coder",
+
+  "provider": {
+    "local-llm": {
+      "name": "Local LLM",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://localhost:5802/v1",
+        "apiKey": "local-dummy-key"
+      },
+      "models": {
+        "qwen35-coder": {
+          "name": "qwen35-coder",
+          "limit": {
+            "context": 65536,
+            "output": 4096
+          }
+        },
+        "devstral": {
+          "name": "devstral",
+          "limit": {
+            "context": 65536,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+
+  "mcp": {
+    "infigraph": {
+      "type": "local",
+      "command": [
+        "/home/jacobo/.local/bin/infigraph-mcp",
+        "--mcp"
+      ],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "angular": {
+      "type": "local",
+      "command": [
+        "/home/jacobo/.nvm/versions/node/v24.18.0/bin/npx",
+        "-y",
+        "@angular/cli",
+        "mcp"
+      ],
+      "environment": {
+        "PATH": "/home/jacobo/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin"
+      },
+      "enabled": true,
+      "timeout": 60000
+    },
+    "adydback": {
+      "type": "remote",
+      "url": "http://localhost:10000/mcp",
+      "enabled": true,
+      "oauth": false,
+      "timeout": 60000
+    },
+    "spring-docs": {
+      "type": "local",
+      "command": [
+        "/home/jacobo/.nvm/versions/node/v24.18.0/bin/npx",
+        "-y",
+        "@enokdev/springdocs-mcp@latest"
+      ],
+      "environment": {
+        "PATH": "/home/jacobo/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin"
+      },
+      "enabled": true,
+      "timeout": 60000
+    },
+    "mapstruct-formly-docs": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8001/mcp",
+      "enabled": true,
+      "timeout": 60000
+    },
+    "storybook": {
+      "type": "local",
+      "command": [
+        "/home/jacobo/.nvm/versions/node/v24.18.0/bin/npx",
+        "-y",
+        "storybook-mcp@latest"
+      ],
+      "environment": {
+        "PATH": "/home/jacobo/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin",
+        "STORYBOOK_URL": "http://127.0.0.1:6006/index.json"
+      },
+      "enabled": true,
+      "timeout": 60000
+    },
+    "context7": {
+      "type": "local",
+      "command": [
+        "/home/jacobo/.nvm/versions/node/v24.18.0/bin/npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "environment": {
+        "PATH": "/home/jacobo/.nvm/versions/node/v24.18.0/bin:/usr/local/bin:/usr/bin:/bin"
+      },
+      "enabled": true,
+      "timeout": 60000
+    }
+  },
+
+  "compaction": {
+    "auto": false,
+    "prune": true
+  }
+}

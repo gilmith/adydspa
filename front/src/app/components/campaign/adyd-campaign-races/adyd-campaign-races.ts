@@ -1,12 +1,10 @@
 import {Component, effect, inject, input, signal} from '@angular/core';
-import {AdydSpinner} from '../../../../../.yalc/components/projects/components/src/lib/adyd-spinner/adyd-spinner';
 import {RaceAndRaceCampaign, RaceModel} from '../../../service/races/races.model';
-import {AdydChip} from '../../../../../.yalc/components/projects/components/src/lib/adyd-chip/adyd-chip';
-import {AdydChipItem} from '../../../../../.yalc/components/projects/components/src/lib/model/adyd-chip-item';
 import {FormsModule} from '@angular/forms';
 import {CampaignRaceModel} from '../../../service/campaign/campaign.model';
-import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/add-race-to-campaign.interactor';
-import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/del-race-to-campaing.interactor.ts';
+import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/add-race-to-campaign.interactor';
+import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/del-race-to-campaign.interactor';
+import {AdydChip, AdydChipItem, AdydSpinner} from '@gilmith/components';
 
 @Component({
   imports: [

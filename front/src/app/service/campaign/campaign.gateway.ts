@@ -1,11 +1,6 @@
 import {Observable} from 'rxjs';
-import {
-  Campaign,
-  CampaignPage, CampaignRaceModel,
-  CreateCampaignInput,
-  UpdateCampaignInput
-} from './campaign.model';
-import {CampaignRaceDto} from 'adydspa-api-client';
+import {Campaign, CampaignPage, CampaignRaceModel, CreateCampaignInput, UpdateCampaignInput} from './campaign.model';
+import {CampaignPlayerClassModel} from '../player-class/player-class.model';
 
 /**
  * Puerto de acceso a campañas. Los interactors dependen de esta abstracción,
@@ -27,4 +22,10 @@ export abstract class CampaignGateway {
   abstract addRaceToCampaign(idCampaign: number, idRace: number): Observable<void>;
 
   abstract delRaceToCampaign(idCampaign: number, idRace: number): Observable<void>;
+
+  abstract getPlayerClassByCampaignId(id: number): Observable<CampaignPlayerClassModel>;
+
+  abstract addPlayerToCampaign(idCampaign: number, idRace: number): Observable<void>;
+
+  abstract deletePlayerFromCampaign(idCampaign: number, idRace: number): Observable<void>;
 }

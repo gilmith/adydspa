@@ -5,13 +5,13 @@
   <div class="container">
     <div class="row">
       <div class="col-6">
-        <h1>Razas disponibles</h1>
+        <h1>Available Races</h1>
         @for (allRaceItem of this.allChips(); track $index;){
           <adyd-chip [adydChipItemInputSignal]="allRaceItem" (outputSignal)="alterList($event)" )></adyd-chip>
         }
       </div>
       <div class="col-6">
-        <h1>Razas en la campaña {{raceData()?.raceByCampaignId?.campaignName}}</h1>
+        <h1>Races for campaign {{raceData()?.raceByCampaignId?.campaignName}}</h1>
         @for (allRaceItem of raceChips(); track $index;){
           <adyd-chip [adydChipItemInputSignal]="allRaceItem" (outputSignal)="alterList($event)"></adyd-chip>
         }
