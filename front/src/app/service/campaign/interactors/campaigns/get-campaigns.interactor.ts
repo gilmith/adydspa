@@ -1,7 +1,7 @@
 import {inject, Service, Signal} from '@angular/core';
 import {Observable} from 'rxjs';
-import {CampaignGateway} from '../campaign.gateway';
-import {CampaignPage, GetCampaignsQuery} from '../campaign.model';
+import {CampaignGateway} from '../../campaign.gateway';
+import {CampaignPage, GetCampaignsQuery} from '../../campaign.model';
 import {toSignal} from '@angular/core/rxjs-interop';
 
 @Service()

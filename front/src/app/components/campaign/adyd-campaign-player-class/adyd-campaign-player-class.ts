@@ -4,9 +4,9 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {AdydChip, AdydChipItem, AdydSpinner} from '@gilmith/components';
 import {
   AddPlayerClassToCampaignInteractor
-} from '../../../service/campaign/interactors/add-player-class-to-campaign.interactor.ts';
+} from '../../../service/campaign/interactors/player-class/add-player-class-to-campaign.interactor';
 import {
-  DelPlayerClassToCampaignInteractor} from '../../../service/campaign/interactors/del-player-class-to-campaign.interactor.ts';
+  DelPlayerClassToCampaignInteractor} from '../../../service/campaign/interactors/player-class/del-player-class-to-campaign.interactor';
 
 
 

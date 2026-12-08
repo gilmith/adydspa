@@ -1,5 +1,5 @@
 import {inject, Injector, Service} from '@angular/core';
-import {CampaignGateway} from '../campaign.gateway';
+import {CampaignGateway} from '../../campaign.gateway';
 import {ignoreElements, Observable} from 'rxjs';
 
 @Service()

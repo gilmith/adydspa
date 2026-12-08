@@ -12,6 +12,7 @@ import {
 import {CampaignGateway} from './campaign.gateway';
 import {Campaign, CampaignPage, CampaignRaceModel, CreateCampaignInput, UpdateCampaignInput} from './campaign.model';
 import {CampaignPlayerClassModel, PlayerClassModel} from '../player-class/player-class.model';
+import {getLastUpdate} from '../campaign/interactors/utils';
 
 const API_VERSION = '2.0';
 
@@ -102,7 +103,7 @@ export class CampaignApiGateway extends CampaignGateway {
       name: dto.name,
       description: dto.description,
       imageUrl: dto.fileStoreUrl,
-      lastUpdate: this.getLastUpdate(dto.lastUpdate),
+      lastUpdate: getLastUpdate(dto.lastUpdate),
       lastUpdater: dto.lastUpdater?? ''
     };
   }
@@ -114,7 +115,7 @@ export class CampaignApiGateway extends CampaignGateway {
       races: dto.races.map((race: RaceDto) => ({
         id: race.id,
         name: race.name,
-        lastUpdate: this.getLastUpdate(race.lastUpdate),
+        lastUpdate: getLastUpdate(race.lastUpdate),
         lastUpdater: race.lastUpdater ?? ''
       }))
     };
@@ -125,17 +126,10 @@ export class CampaignApiGateway extends CampaignGateway {
     const arrayPlayerClassModel : PlayerClassModel[] = [];
     playerClass.forEach((playerClass: PlayerClassDto) => {
       const item : PlayerClassModel = {
-        id: playerClass.id, lastUpdate: this.getLastUpdate(playerClass.lastUpdate), lastUpdater: playerClass.lastUpdater?? '', name: playerClass.name
+        id: playerClass.id, lastUpdate: getLastUpdate(playerClass.lastUpdate), lastUpdater: playerClass.lastUpdater?? '', name: playerClass.name
       }
       arrayPlayerClassModel.push(item);
     });
     return arrayPlayerClassModel;
-  }
-
-  private getLastUpdate(lastUpdate: string | undefined) : Date {
-    if (lastUpdate) {
-      return new Date(lastUpdate);
-    }
-    return new Date();
   }
 }

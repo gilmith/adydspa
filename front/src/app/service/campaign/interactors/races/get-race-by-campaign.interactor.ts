@@ -1,7 +1,7 @@
 import {inject, Injector, Service, Signal} from '@angular/core';
 import {map, Observable, take} from 'rxjs';
-import {CampaignGateway} from '../campaign.gateway';
-import {CampaignRaceModel} from '../campaign.model';
+import {CampaignGateway} from '../../campaign.gateway';
+import {CampaignRaceModel} from '../../campaign.model';
 import {toSignal} from '@angular/core/rxjs-interop';
 
 @Service()

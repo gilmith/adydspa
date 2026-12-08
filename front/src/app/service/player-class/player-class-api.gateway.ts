@@ -4,6 +4,7 @@ import {PlayerClassModel} from "./player-class.model";
 import {inject, Service} from '@angular/core';
 import {map} from 'rxjs';
 import {PaginatedDto, PlayerClassControllerService, PlayerClassDto} from 'adydspa-api-client';
+import {getLastUpdate} from '../campaign/interactors/utils';
 
 @Service()
 export class PlayerClassApiGateway implements PlayerClassGateway {
@@ -20,16 +21,9 @@ export class PlayerClassApiGateway implements PlayerClassGateway {
     return (dto.content as PlayerClassDto[]).map(row => this.toModel(row));
   }
 
-  private getLastUpdate(lastUpdate: string | undefined): Date {
-    if (lastUpdate) {
-      return new Date(lastUpdate);
-    }
-    return new Date();
-  }
-
   private toModel(row: PlayerClassDto): PlayerClassModel {
     return {
-      id: row.id, lastUpdate: this.getLastUpdate(row.lastUpdate), lastUpdater: row.lastUpdater ?? '', name: row.name
+      id: row.id, lastUpdate: getLastUpdate(row.lastUpdate), lastUpdater: row.lastUpdater ?? '', name: row.name
     };
   }
 }

@@ -1,10 +1,10 @@
 import {inject, Service} from '@angular/core';
 import {Observable, throwError} from 'rxjs';
-import {CreateCampaignInteractor} from './interactors/create-campaign.interactor';
-import {DeleteCampaignInteractor} from './interactors/delete-campaign.interactor';
-import {GetCampaignInteractor} from './interactors/get-campaign.interactor';
-import {GetCampaignsInteractor} from './interactors/get-campaigns.interactor';
-import {UpdateCampaignInteractor} from './interactors/update-campaign.interactor';
+import {CreateCampaignInteractor} from './interactors/campaign/create-campaign.interactor';
+import {DeleteCampaignInteractor} from './interactors/campaign/delete-campaign.interactor';
+import {GetCampaignInteractor} from './interactors/campaign/get-campaign.interactor';
+import {GetCampaignsInteractor} from './interactors/campaigns/get-campaigns.interactor';
+import {UpdateCampaignInteractor} from './interactors/campaign/update-campaign.interactor';
 import {ApiApplications, ApiApplicationsEnum} from '@gilmith/components';
 
 /**

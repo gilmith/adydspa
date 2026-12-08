@@ -2,8 +2,8 @@ import {Component, effect, inject, input, signal} from '@angular/core';
 import {RaceAndRaceCampaign, RaceModel} from '../../../service/races/races.model';
 import {FormsModule} from '@angular/forms';
 import {CampaignRaceModel} from '../../../service/campaign/campaign.model';
-import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/add-race-to-campaign.interactor';
-import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/del-race-to-campaing.interactor.ts';
+import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/add-race-to-campaign.interactor';
+import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/del-race-to-campaign.interactor';
 import {AdydChip, AdydChipItem, AdydSpinner} from '@gilmith/components';
 
 @Component({

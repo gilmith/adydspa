@@ -1,14 +1,14 @@
 import {inject, Service} from '@angular/core';
-import {CampaignGateway} from '../campaign.gateway';
+import {CampaignGateway} from '../../campaign.gateway';
 
 @Service()
-export class DelRaceToCampaignInteractor {
+export class AddRaceToCampaignInteractor {
 
   private readonly campaignGateway = inject(CampaignGateway);
 
   execute(campaignId: number, raceId: number) {
-    this.campaignGateway
-      .delRaceToCampaign(campaignId, raceId)
+     this.campaignGateway
+      .addRaceToCampaign(campaignId, raceId)
       .subscribe({ next: () => console.log("OK")})
   }
 }

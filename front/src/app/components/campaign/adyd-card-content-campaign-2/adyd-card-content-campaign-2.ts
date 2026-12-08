@@ -7,7 +7,7 @@ import {
 } from '@gilmith/components';
 import {Router} from '@angular/router';
 import {CardItem} from '@gilmith/components';
-import {DeleteCampaignInteractor} from '../../../service/campaign/interactors/delete-campaign.interactor';
+import {DeleteCampaignInteractor} from '../../../service/campaign/interactors/campaign/delete-campaign.interactor';
 
 @Component({
   imports: [
