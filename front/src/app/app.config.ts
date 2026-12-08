@@ -12,14 +12,15 @@ import {
 } from 'keycloak-angular';
 import {provideHttpClient, withInterceptors} from '@angular/common/http';
 import {provideApi} from 'adydspa-api-client';
-import {AUTH_SERVICE} from '../../.yalc/components/projects/components/src/lib/services/auth-service';
-import {API_APPLICATIONS} from '../../.yalc/components/projects/components/src/lib/services/api-applications';
 import {AuthServiceImpl} from './service/auth-service';
 import {CampaignGateway} from './service/campaign/campaign.gateway';
 import {CampaignApiGateway} from './service/campaign/campaign-api.gateway';
 import {CampaignFormAdapter} from './service/campaign/campaign-form.adapter';
 import {RacesGateway} from './service/races/races.gateway';
 import {RaceApiGateway} from './service/races/race-api.gateway';
+import {PlayerClassGateway} from './service/player-class/player-class.gateway';
+import {PlayerClassApiGateway} from './service/player-class/player-class-api.gateway';
+import {API_APPLICATIONS, AUTH_SERVICE} from '@gilmith/components';
 
 
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
@@ -58,6 +59,7 @@ export const appConfig: ApplicationConfig = {
     {provide: AUTH_SERVICE, useClass: AuthServiceImpl},
     {provide: API_APPLICATIONS, useClass: CampaignFormAdapter},
     {provide: CampaignGateway, useClass: CampaignApiGateway},
-    {provide: RacesGateway, useClass: RaceApiGateway}
+    {provide: RacesGateway, useClass: RaceApiGateway},
+    {provide: PlayerClassGateway, useClass: PlayerClassApiGateway},
   ]
 };

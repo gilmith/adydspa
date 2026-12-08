@@ -1,14 +1,11 @@
 import {inject, Service} from '@angular/core';
 import {Observable, throwError} from 'rxjs';
-import {ApiApplications} from '../../../../.yalc/components/projects/components/src/lib/services/api-applications';
-import {
-  ApiApplicationsEnum
-} from '../../../../.yalc/components/projects/components/src/lib/services/enum/enum-api-aplications';
 import {CreateCampaignInteractor} from './interactors/create-campaign.interactor';
 import {DeleteCampaignInteractor} from './interactors/delete-campaign.interactor';
 import {GetCampaignInteractor} from './interactors/get-campaign.interactor';
 import {GetCampaignsInteractor} from './interactors/get-campaigns.interactor';
 import {UpdateCampaignInteractor} from './interactors/update-campaign.interactor';
+import {ApiApplications, ApiApplicationsEnum} from '@gilmith/components';
 
 /**
  * Adaptador de frontera para `<adyd-form>`.

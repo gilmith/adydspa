@@ -1,6 +1,6 @@
 import {Component} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
-import {AdydNavbar} from '../../.yalc/components/projects/components/src/lib/adyd-navbar/adyd-navbar';
+import {AdydNavbar} from '@gilmith/components';
 
 @Component({
   imports: [RouterOutlet, AdydNavbar],

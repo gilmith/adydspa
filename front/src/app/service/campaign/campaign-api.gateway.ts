@@ -1,18 +1,17 @@
-import {inject, input, Service} from '@angular/core';
-import {map, Observable, of} from 'rxjs';
+import {inject, Service} from '@angular/core';
+import {ignoreElements, map, Observable} from 'rxjs';
 import {
   CampaignControllerService,
-  CampaignDto, CampaignRaceDto, RaceDto,
-  PaginatedDto
+  CampaignDto,
+  CampaignPlayerClassDto,
+  CampaignRaceDto,
+  PaginatedDto,
+  PlayerClassDto,
+  RaceDto
 } from 'adydspa-api-client';
 import {CampaignGateway} from './campaign.gateway';
-import {
-  Campaign,
-  CampaignPage, CampaignRaceModel,
-  CreateCampaignInput,
-  UpdateCampaignInput
-} from './campaign.model';
-import {RaceModel} from '../races/races.model';
+import {Campaign, CampaignPage, CampaignRaceModel, CreateCampaignInput, UpdateCampaignInput} from './campaign.model';
+import {CampaignPlayerClassModel, PlayerClassModel} from '../player-class/player-class.model';
 
 const API_VERSION = '2.0';
 
@@ -67,6 +66,27 @@ export class CampaignApiGateway extends CampaignGateway {
     return this.api.deleteRaceInCampaign(idCampaign, idRace, API_VERSION);
   }
 
+  addPlayerToCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.addPlayerClassInCampaign(idCampaign, idRace, API_VERSION)
+      .pipe(ignoreElements());
+  }
+
+  deletePlayerFromCampaign(idCampaign: number, idRace: number): Observable<void> {
+    return this.api.delPlayerClassInCampaign(idCampaign, idRace, API_VERSION);
+  }
+
+  getPlayerClassByCampaignId(id: number): Observable<CampaignPlayerClassModel> {
+    return this.api.getPlayerClassForCampaign(id, API_VERSION)
+      .pipe(map(dto => this.toCampaignPlayerClass(dto)));
+  }
+
+  private toCampaignPlayerClass(dto: CampaignPlayerClassDto): CampaignPlayerClassModel {
+    return {
+      campaignName: dto.campaign,
+      playerClass: this.toPlayerClassModel(dto.playerClass)
+    };
+  }
+
   private toPage(dto: PaginatedDto): CampaignPage {
     return {
       page: dto.page,
@@ -87,12 +107,6 @@ export class CampaignApiGateway extends CampaignGateway {
     };
   }
 
-  private getLastUpdate(lastUpdate: string | undefined) : Date {
-    if (lastUpdate) {
-      return new Date(lastUpdate);
-    }
-    return new Date();
-  }
 
   private toCampaignRaceModel(dto: CampaignRaceDto): CampaignRaceModel {
     return {
@@ -107,4 +121,21 @@ export class CampaignApiGateway extends CampaignGateway {
   }
 
 
+  private toPlayerClassModel(playerClass: PlayerClassDto[]) {
+    const arrayPlayerClassModel : PlayerClassModel[] = [];
+    playerClass.forEach((playerClass: PlayerClassDto) => {
+      const item : PlayerClassModel = {
+        id: playerClass.id, lastUpdate: this.getLastUpdate(playerClass.lastUpdate), lastUpdater: playerClass.lastUpdater?? '', name: playerClass.name
+      }
+      arrayPlayerClassModel.push(item);
+    });
+    return arrayPlayerClassModel;
+  }
+
+  private getLastUpdate(lastUpdate: string | undefined) : Date {
+    if (lastUpdate) {
+      return new Date(lastUpdate);
+    }
+    return new Date();
+  }
 }

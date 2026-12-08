@@ -1,12 +1,12 @@
 import {Component, computed, inject, input} from '@angular/core';
 import {
   AdminDirective
-} from '../../../../../.yalc/components/projects/components/src/lib/directives/admin-directive';
+} from '@gilmith/components';
 import {
   PlayerDirective
-} from '../../../../../.yalc/components/projects/components/src/lib/directives/player-directive';
+} from '@gilmith/components';
 import {Router} from '@angular/router';
-import {CardItem} from '../../../../../.yalc/components/projects/components/src/lib/model/card-item';
+import {CardItem} from '@gilmith/components';
 import {DeleteCampaignInteractor} from '../../../service/campaign/interactors/delete-campaign.interactor';
 
 @Component({

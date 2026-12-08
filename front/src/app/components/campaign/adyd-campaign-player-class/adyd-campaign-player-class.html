@@ -1,0 +1,31 @@
+@if (!playerClassData()?.all || !playerClassData()?.playerClassByCampaignId) {
+  <adyd-spinner />
+} @else {
+  <form (ngSubmit)="updatePlayerClass()">
+    <div class="container">
+      <div class="row">
+        <div class="col-6">
+          <h1>Available Player class</h1>
+          @for (allRaceItem of this.allChips(); track $index;){
+            <adyd-chip [adydChipItemInputSignal]="allRaceItem" (outputSignal)="alterList($event)" )></adyd-chip>
+          }
+        </div>
+        <div class="col-6">
+          <h1>Races for campaign {{playerClassData()?.playerClassByCampaignId?.campaignName}}</h1>
+          @for (adydChipItem of this.playerChips(); track $index;){
+            <adyd-chip [adydChipItemInputSignal]="adydChipItem" (outputSignal)="alterList($event)"></adyd-chip>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-between align-items-center mt-4">
+      <div class="col-6 text-center">
+        <button type="button" title="edit" class="adnd-btn-parchment">Reset</button>
+      </div>
+      <div class="col-6 text-center">
+        <button type="submit" title="save" class="adnd-btn-gold">Save</button>
+      </div>
+    </div>
+  </form>
+
+}

@@ -1,6 +1,4 @@
-import {Component, computed, effect, inject, input, Signal, signal} from '@angular/core';
-import {AdydNavTab} from '../../../../../.yalc/components/projects/components/src/lib/adyd-nav-tab/adyd-nav-tab';
-import {AdydTab} from '../../../../../.yalc/components/projects/components/src/lib/adyd-nav-tab/adyd-tab';
+import {Component, computed, inject, input, Signal, signal} from '@angular/core';
 import {RouterModule} from '@angular/router';
 import {FormlyModule} from "@ngx-formly/core";
 import {Campaign} from '../../../service/campaign/campaign.model';
@@ -10,6 +8,11 @@ import {RaceGetAllInteractor} from '../../../service/races/interactors/race-get-
 import {AdydCampaignSummary} from '../adyd-campaign-summary/adyd-campaign-summary';
 import {AdydCampaignRaces} from '../adyd-campaign-races/adyd-campaign-races';
 import {RaceAndRaceCampaign} from '../../../service/races/races.model';
+import {PlayerClassAndCampaign} from '../../../service/player-class/player-class.model';
+import {GetPlayerClassByCampaign} from '../../../service/campaign/interactors/get-player-class-by-campaign';
+import {GetallPlayerClassInteractor} from '../../../service/player-class/interactors/getall-player-class.interactor';
+import {AdydCampaignPlayerClass} from '../adyd-campaign-player-class/adyd-campaign-player-class';
+import {AdydNavTab, AdydTab} from '@gilmith/components';
 
 @Component({
   imports: [
@@ -19,7 +22,8 @@ import {RaceAndRaceCampaign} from '../../../service/races/races.model';
     FormlyModule,
     ReactiveFormsModule,
     AdydCampaignSummary,
-    AdydCampaignRaces
+    AdydCampaignRaces,
+    AdydCampaignPlayerClass
   ],
   selector: 'adyd-campaign-detail',
   styleUrl: './adyd-campaign-detail.css',
@@ -28,7 +32,9 @@ import {RaceAndRaceCampaign} from '../../../service/races/races.model';
 export class AdydCampaignDetail {
   /** Injeccion de interactors */
   private getRaceByCampaignId = inject(GetRaceByCampaignInteractor);
+  private getPlayerClassByCampaignId = inject(GetPlayerClassByCampaign);
   private getAllRaces = inject(RaceGetAllInteractor);
+  private getAllPlayerClass = inject(GetallPlayerClassInteractor);
   /** Resuelto por `getCampaignResolver` y enlazado por `withComponentInputBinding`. */
   public readonly campaign = input.required<Campaign>();
   protected readonly showButtons = signal<boolean>(false);
@@ -42,9 +48,15 @@ export class AdydCampaignDetail {
   });
   private readonly raceDataSource =
     signal<Signal<RaceAndRaceCampaign | null> | null>(null);
+  private readonly playerClassDataSource =
+    signal<Signal<PlayerClassAndCampaign | null> | null>(null);
   public readonly raceDataSignal = computed(() =>
     this.raceDataSource()?.() ?? null
   );
+  public readonly playerClassDataSignal = computed(() =>
+    this.playerClassDataSource()?.() ?? null
+  );
+
   protected getData($event: number) {
     switch ($event) {
       case 1:
@@ -53,13 +65,33 @@ export class AdydCampaignDetail {
         );
         break;
       case 2:
-        console.log('tab', $event);
+        this.playerClassDataSource.set(
+          this.getPlayerClassData(this.campaign().id)
+        );
         break;
       default:
         return $event;
     }
     return $event;
   }
+
+  private getPlayerClassData(id: number): Signal<PlayerClassAndCampaign|null> {
+    const allPlayerClass = this.getAllPlayerClass.executeAsSignal();
+    const playerClassByCampaign = this.getPlayerClassByCampaignId.executeAsSignal(id);
+    return computed(() => {
+      const all = allPlayerClass();
+      const byCampaignId = playerClassByCampaign();
+      if(all === null || byCampaignId === null) {
+        return null;
+      }
+      const result : PlayerClassAndCampaign = {
+        all: all, playerClassByCampaignId: byCampaignId
+      };
+      return result;
+    });
+  }
+
+
 
   private getRaceData(id: number): Signal<RaceAndRaceCampaign|null> {
     const allRaces = this.getAllRaces.executeAsSignal();
