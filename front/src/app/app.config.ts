@@ -21,6 +21,8 @@ import {RaceApiGateway} from './service/races/race-api.gateway';
 import {PlayerClassGateway} from './service/player-class/player-class.gateway';
 import {PlayerClassApiGateway} from './service/player-class/player-class-api.gateway';
 import {API_APPLICATIONS, AUTH_SERVICE} from '@gilmith/components';
+import {PermissionGateway} from './service/permission/permission.gateway.ts';
+import {PermissionApiGateway} from './service/permission/permission-api.gateway.ts';
 
 
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
@@ -61,5 +63,6 @@ export const appConfig: ApplicationConfig = {
     {provide: CampaignGateway, useClass: CampaignApiGateway},
     {provide: RacesGateway, useClass: RaceApiGateway},
     {provide: PlayerClassGateway, useClass: PlayerClassApiGateway},
+    {provide: PermissionGateway, useClass: PermissionApiGateway}
   ]
 };
