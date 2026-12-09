@@ -4,8 +4,13 @@ import {getAllCampaignResolver} from './components/campaign/campaign-resolver';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'campaign',
+    redirectTo: 'default',
     pathMatch: 'full'
+  },
+  {
+    path: 'default',
+    loadComponent:() => import('./components/default-intro/default-intro')
+      .then(m => m.DefaultIntro)
   },
   {
     path: 'campaign',
