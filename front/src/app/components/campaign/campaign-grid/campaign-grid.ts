@@ -1,21 +1,32 @@
-import {Component, computed, ElementRef, input, signal, viewChild} from '@angular/core';
-import {AdydCard} from '@gilmith/components';
+import {Component, computed, ElementRef, inject, input, signal, viewChild} from '@angular/core';
+import {AdydCard, AdydNavBarCustom, CardItem} from '@gilmith/components';
 import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
-import {CardItem} from '@gilmith/components';
 import {CampaignPage} from '../../../service/campaign/campaign.model';
+import {CampaignFormlyService} from '../campaign-formly.service';
+import {Route, Router} from '@angular/router';
 
 @Component({
   imports: [
     AdydCard,
-    AdydCardContentCampaign2
+    AdydCardContentCampaign2,
+    AdydNavBarCustom
   ],
   selector: 'adyd-campaign-grid',
   styleUrl: './campaign-grid.css',
   templateUrl: './campaign-grid.html',
 })
 export class CampaignGrid {
+  private readonly campaignFormly = inject(CampaignFormlyService);
   protected readonly campaigns = input<CampaignPage | undefined>(undefined);
   protected readonly selected = signal<CardItem | null>(null);
+  /** Id de la campaña elegida desde el select de la barra (`null` = sin selección). */
+  protected readonly selectedCampaignId = signal<number | null>(null);
+  private readonly onCampaignSelection = (campaignId: number | null): void => {
+    // DEBUG temporal: quita este log al confirmar la selección.
+    console.log('[campaign-grid] onCampaignSelection', campaignId, this.selectedCampaignId());
+    this.selectedCampaignId.set(campaignId);
+    void this.router.navigate(['/campaign', campaignId]);
+  };
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly cardItems = computed(() => {
     const items: CardItem[] = (this.campaigns()?.content ?? []).map(campaign => ({
@@ -31,8 +42,11 @@ export class CampaignGrid {
     }
     return rows;
   });
-
-
+  private readonly selectOptions = computed(() => {
+    const items = (this.campaigns()?.content ?? []);
+    return this.campaignFormly.campaignToSelectFormlyFieldConfig(items, this.onCampaignSelection);
+  })
+  private router = inject(Router);
   protected onBackdropClick(event: MouseEvent): void {
     if (event.target === this.dialog().nativeElement) {
       this.close();

@@ -1,4 +1,8 @@
 <div class="container">
+  <div class="row mt-5 mb-5">
+    <adyd-nav-bar-custom [selectArray]="this.selectOptions()"
+    ></adyd-nav-bar-custom>
+  </div>
   @for (row of cardItems(); track row) {
     <div class="row">
       @for (campaign of row; track campaign.id) {
