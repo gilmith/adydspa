@@ -50,4 +50,24 @@ export class CampaignFormlyService {
   }
 
 
+  createNewCampaignForm(): FormlyFieldConfig[] {
+    return [
+      {
+        key: 'name',
+        type: 'input',
+        props: {
+          label: 'Campaign Name',
+          required: true
+        }
+      },
+      {
+        key: 'description',
+        type: 'input',
+        props: {
+          label: 'Campaign Description',
+          required: true
+        }
+      }
+    ];
+  }
 }
