@@ -6,8 +6,9 @@ import {
   AddPlayerClassToCampaignInteractor
 } from '../../../service/campaign/interactors/player-class/add-player-class-to-campaign.interactor';
 import {
-  DelPlayerClassToCampaignInteractor} from '../../../service/campaign/interactors/player-class/del-player-class-to-campaign.interactor';
-
+  DelPlayerClassToCampaignInteractor
+} from '../../../service/campaign/interactors/player-class/del-player-class-to-campaign.interactor';
+import {ToastService} from '../../../service/toast-service';
 
 
 @Component({
@@ -17,6 +18,9 @@ import {
     FormsModule,
     ReactiveFormsModule
   ],
+  // Se proveen aquí para que el toast use el ViewContainerRef de este componente
+  // y no el contenedor global de la aplicación.
+  providers: [ToastService, AddPlayerClassToCampaignInteractor],
   selector: 'adyd-campaign-player-class',
   styleUrl: './adyd-campaign-player-class.css',
   templateUrl: './adyd-campaign-player-class.html',
@@ -32,7 +36,6 @@ export class AdydCampaignPlayerClass {
   private readonly addPlayerClass = inject(AddPlayerClassToCampaignInteractor)
   private readonly delPlayerClass = inject(DelPlayerClassToCampaignInteractor)
 
-
   constructor() {
     effect(() => {
       const data = this.playerClassData();
@@ -45,6 +48,9 @@ export class AdydCampaignPlayerClass {
       }
     });
   }
+
+
+
 
   private diff(all: PlayerClassModel[], races: PlayerClassModel[]) : PlayerClassModel[] {
     const raceIdsSet = new Set(races.map(r => r.id));

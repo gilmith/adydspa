@@ -1,0 +1,29 @@
+<div class="container">
+  <form [formGroup]="this.formGroup" (ngSubmit)="this.createNewCampaign()">
+    <div class="row">
+      <div class="col-auto">
+        <adyd-form
+          [formGroupInputSignal]="this.formGroup"
+          [formlyFields]="this.campaignFormlyInput()"
+          [editableModel]="this.initialModel()"
+        >
+          <adyd-img-editable
+            adydFormSide
+            fieldName="image"
+            [imageUrl]="this.placeholderImage"
+            [showButtons]="true"
+          ></adyd-img-editable>
+        </adyd-form>
+      </div>
+    </div>
+
+    <div class="row d-flex justify-content-between">
+      <div class="col-auto">
+        <button type="button" class="adnd-btn-arcane" (click)="this.closeEvent()">close</button>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="adnd-btn-gold">save</button>
+      </div>
+    </div>
+  </form>
+</div>

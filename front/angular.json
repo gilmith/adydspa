@@ -30,7 +30,7 @@
               },
               {
                 "glob": "**/*",
-                "input": ".yalc/components/projects/components/src/assets",
+                "input": "node_modules/@gilmith/components/assets",
                 "output": "assets/gilmith"
               }
             ],

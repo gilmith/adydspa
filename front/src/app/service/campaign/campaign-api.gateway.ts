@@ -38,7 +38,7 @@ export class CampaignApiGateway extends CampaignGateway {
 
   create(input: CreateCampaignInput): Observable<Campaign> {
     return this.api
-      .createCampaign(API_VERSION, {name: input.name, fileStoreUrl: input.imageUrl})
+      .createCampaign(API_VERSION, input.name, input.description, input.image)
       .pipe(map(dto => this.toCampaign(dto)));
   }
 

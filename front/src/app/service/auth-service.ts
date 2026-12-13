@@ -4,6 +4,14 @@ import {AuthService} from '@gilmith/components';
 
 @Injectable({ providedIn: 'root' })
 export class AuthServiceImpl implements AuthService {
+  /** Roles propios de la app, ordenados de mayor a menor rango. */
+  private static readonly APP_ROLES = ['admin', 'master', 'player'] as const;
+
+  getRole(): string {
+    const token = this.keycloak.tokenParsed as KeycloakTokenParsed;
+    const roles = token.realm_access?.roles ?? [];
+    return AuthServiceImpl.APP_ROLES.find(role => roles.includes(role)) ?? '';
+  }
   private readonly keycloak = inject(Keycloak);
 
   hasPermission(permissions: string[]): boolean {
