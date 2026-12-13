@@ -17,49 +17,8 @@ import {ApiApplications, ApiApplicationsEnum} from '@gilmith/components';
  */
 @Service()
 export class CampaignFormAdapter implements ApiApplications {
-
-  private readonly createCampaign = inject(CreateCampaignInteractor);
-  private readonly deleteCampaign = inject(DeleteCampaignInteractor);
-  private readonly getCampaign = inject(GetCampaignInteractor);
-  private readonly getCampaigns = inject(GetCampaignsInteractor);
-  private readonly updateCampaign = inject(UpdateCampaignInteractor);
-
-  executeService(
-    api: ApiApplicationsEnum,
-    data: Record<string, string | number | File>,
-    operationId: string
-  ): Observable<unknown> {
-    if (api !== ApiApplicationsEnum.CAMPAIGN) {
-      return throwError(() => new Error(`Aplicación no soportada: ${api}`));
-    }
-
-    switch (operationId) {
-      case 'createCampaign':
-        return this.createCampaign.execute({
-          name: this.requireString(data, 'name'),
-          description: this.requireString(data, 'description'),
-          image: this.optionalFile(data, 'fileStoreUrl')
-        });
-      case 'updateCampaign':
-        return this.updateCampaign.execute({
-          id: this.requireId(data),
-          name: this.optionalString(data, 'name'),
-          description: this.optionalString(data, 'description'),
-          image: this.optionalFile(data, 'image') ?? this.optionalFile(data, 'imagen')
-        });
-      case 'deleteCampaignId':
-        return this.deleteCampaign.execute(this.requireId(data));
-      case 'getAllCampaign':
-        return this.getCampaigns.execute({
-          page: this.optionalNumber(data, 'page'),
-          size: this.optionalNumber(data, 'size'),
-          sort: this.optionalString(data, 'sort')
-        });
-      case 'getCampaignById':
-        return this.getCampaign.execute(this.requireId(data));
-      default:
-        return throwError(() => new Error(`Operación de campaña no soportada: ${operationId}`));
-    }
+  executeService(api: ApiApplicationsEnum, data: Record<string, string | number | File>, operationId: string): Observable<any> {
+      throw new Error("Method not implemented.");
   }
 
   private requireId(data: Record<string, string | number | File>): number {
