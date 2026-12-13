@@ -24,7 +24,8 @@ export interface GetCampaignsQuery {
 
 export interface CreateCampaignInput {
   name: string;
-  imageUrl?: string;
+  description?: string;
+  image?: Blob;
 }
 
 export interface UpdateCampaignInput {

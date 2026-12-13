@@ -37,7 +37,8 @@ export class CampaignFormAdapter implements ApiApplications {
       case 'createCampaign':
         return this.createCampaign.execute({
           name: this.requireString(data, 'name'),
-          imageUrl: this.optionalString(data, 'fileStoreUrl')
+          description: this.requireString(data, 'description'),
+          image: this.optionalFile(data, 'fileStoreUrl')
         });
       case 'updateCampaign':
         return this.updateCampaign.execute({
