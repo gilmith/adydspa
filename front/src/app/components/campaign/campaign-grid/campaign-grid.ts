@@ -1,7 +1,7 @@
-import {Component, computed, ElementRef, inject, input, signal, viewChild} from '@angular/core';
+import {Component, ComponentRef, computed, effect, ElementRef, inject, input, signal, viewChild} from '@angular/core';
 import {Router} from '@angular/router';
 
-import {AdydCard, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
+import {AdydCard, AdydGrid, AdydModal, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
 
 import {ModalService} from '../../../service/modal-service';
 import {CampaignPage} from '../../../service/campaign/campaign.model';
@@ -16,7 +16,8 @@ import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-car
   imports: [
     AdydCard,
     AdydCardContentCampaign2,
-    AdydNavBarCustom
+    AdydNavBarCustom,
+    AdydGrid
   ],
   providers: [ModalService]
 })
@@ -36,25 +37,32 @@ export class CampaignGrid {
   /** Id de la campaña elegida desde el select de la barra (`null` = sin selección). */
   protected readonly selectedCampaignId = signal<number | null>(null);
 
-  // ── Referencia de template ─────────────────────────
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  /** Contenido del modal de campaña abierto; su señal `deleteResult` se lee de forma reactiva. */
+  private readonly campaignContent = signal<ComponentRef<AdydCardContentCampaign2> | null>(null);
 
-  // ── Estado derivado ────────────────────────────────
-  /** Cards agrupadas en filas de 3. */
-  private readonly cardItems = computed(() => {
-    const items: CardItem[] = (this.campaigns()?.content ?? []).map(campaign => ({
+  /** Diálogo del modal de campaña abierto, para cerrarlo tras un borrado correcto. */
+  private readonly campaignDialog = signal<ComponentRef<AdydModal> | null>(null);
+
+  constructor() {
+    // Señal-nativo: se LEE deleteResult() de forma reactiva, sin suscripción.
+    effect(() => {
+      if (this.campaignContent()?.instance.deleteResult() === true) {
+        this.campaignDialog()?.instance.close();
+        this.campaignContent.set(null);
+        this.campaignDialog.set(null);
+      }
+    });
+  }
+
+
+  private readonly cardItems = computed(() =>
+    (this.campaigns()?.content ?? []).map(campaign => ({
       id: campaign.id,
       url: campaign.imageUrl ?? '',
       title: campaign.name,
       description: campaign.description ?? campaign.name
-    }));
-
-    const rows: CardItem[][] = [];
-    for (let i = 0; i < items.length; i += 3) {
-      rows.push(items.slice(i, i + 3));
-    }
-    return rows;
-  });
+    }))
+  );
 
   /** Opciones del select de campañas mostrado en la barra. */
   private readonly selectOptions = computed(() =>
@@ -64,8 +72,6 @@ export class CampaignGrid {
     )
   );
 
-  // ── Barra de navegación ────────────────────────────
-  /** Botones renderizados por `AdydNavBarCustom`. */
   protected readonly createCampaign = signal<NavBarButton[]>(this.createNavButtonNewCampaign());
 
   private onCampaignSelection(campaignId: number | null): void {
@@ -90,21 +96,6 @@ export class CampaignGrid {
   // ── Diálogo de campaña seleccionada ────────────────
   protected open(card: CardItem): void {
     this.selected.set(card);
-    const dialog = this.dialog().nativeElement;
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-  }
-
-  protected close(): void {
-    this.dialog().nativeElement.close();
-  }
-
-  /** Cierra el diálogo solo si el clic cae en la zona exterior del `<dialog>`. */
-  protected onBackdropClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
   }
 
   protected captureEvent($event: NavBarButton): void {
@@ -113,4 +104,18 @@ export class CampaignGrid {
       contentRef?.instance.close.subscribe(() => dialogRef.instance.close());
     }
   }
+
+  protected onItemOpen($event: CardItem) {
+    const {dialogRef, contentRef} = this.modalService.open(AdydCardContentCampaign2, {
+      title: $event.title,
+      inputs: {
+        id: $event.id,
+        showButtons: true,
+        cardItemInput: $event
+      }
+    });
+    this.campaignContent.set(contentRef ?? null);
+    this.campaignDialog.set(dialogRef);
+  }
+
 }

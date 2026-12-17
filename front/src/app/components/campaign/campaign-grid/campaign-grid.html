@@ -1,56 +1,26 @@
 <div class="container">
-  <div class="row mt-5 mb-5">
+  <ng-template #selectbarTemplate>
     <adyd-nav-bar-custom [selectArray]="this.selectOptions()" [buttonArray]="this.createCampaign()" (buttonClick)="this.captureEvent($event)"
     ></adyd-nav-bar-custom>
-  </div>
-  @for (row of cardItems(); track row) {
-    <div class="row">
-      @for (campaign of row; track campaign.id) {
-        <div class="col-4">
-          <button
-            type="button"
-            class="adyd-carousel__trigger"
-            (click)="open(campaign)"
-            [attr.aria-label]="'Ver ' + campaign.title"
-          >
-            <adyd-card [id]="campaign.id">
-              <adyd-card-content-campaign-2
-                [cardItemInput]="campaign"
-                [id]="campaign.id"
-                [showButtons]="false">
-              </adyd-card-content-campaign-2>
-            </adyd-card>
-          </button>
-        </div>
-      }
-    </div>
-  }
+  </ng-template>
+
+  <ng-template #cardTemplate let-item>
+    <adyd-card [id]="item.id">
+      <!-- TODO cambiar lo por img tal cual porque al final el servicio de modal es el que va a generarlo -->
+      <adyd-card-content-campaign-2
+        [cardItemInput]="item"
+        [id]="item.id"
+        [showButtons]="false">
+      </adyd-card-content-campaign-2>
+    </adyd-card>
+  </ng-template>
+
+  <adyd-grid
+    [selectbar]="selectbarTemplate"
+    [card]="cardTemplate"
+    [cardItems]="this.cardItems()"
+    (itemOpen)="onItemOpen($event)"
+  ></adyd-grid>
+
 </div>
 
-
-
-<dialog #dialog class="adyd-carousel__lightbox" (click)="onBackdropClick($event)">
-  <div class="adyd-carousel__lightbox-panel">
-    <button
-      type="button"
-      class="adyd-carousel__lightbox-close"
-      (click)="close()"
-      aria-label="Cerrar"
-    >
-      <span aria-hidden="true">&times;</span>
-    </button>
-
-    @if (selected(); as card) {
-      <adyd-card
-        class="d-block w-100"
-        [id]="card.id"
-      >
-        <adyd-card-content-campaign-2
-          [cardItemInput]="card"
-          [id]="card.id"
-          [showButtons]="true">
-        </adyd-card-content-campaign-2>
-      </adyd-card>
-    }
-  </div>
-</dialog>

@@ -1,4 +1,4 @@
-import {Component, computed, inject, input} from '@angular/core';
+import {Component, computed, effect, inject, input, signal, Signal} from '@angular/core';
 import {
   AdminDirective
 } from '@gilmith/components';
@@ -28,15 +28,29 @@ export class AdydCardContentCampaign2 {
   public readonly description = computed(() => this.cardItemInput().description);
   public readonly imageUrl = computed(() => this.cardItemInput().url);
   public readonly title = computed(() => this.cardItemInput().title);
+  public readonly deleteResult = signal<boolean | null>(null);
+  /** Señal del resultado de la última petición de borrado; `null` = sin petición en curso. */
+  private readonly pendingDelete = signal<Signal<boolean | null> | null>(null);
+
+  constructor() {
+    effect(() => {
+      const pending = this.pendingDelete();
+      if (!pending) {
+        return;
+      }
+      const value = pending();
+      if (value !== null) {
+        this.deleteResult.set(value);
+      }
+    });
+  }
 
   protected edit(id: number): void {
     void this.router.navigate(['/campaign', id]);
   }
 
   protected onDelete(id: number): void {
-    this.deleteCampaign.execute(id).subscribe({
-      error: error => console.error('No se pudo eliminar la campaña', error)
-    });
+    this.pendingDelete.set(this.deleteCampaign.executeAsSignal(id));
   }
 
   protected onSelect() {
