@@ -13,6 +13,8 @@ import {GetPlayerClassByCampaign} from '../../../service/campaign/interactors/pl
 import {GetallPlayerClassInteractor} from '../../../service/player-class/interactors/getall-player-class.interactor';
 import {AdydCampaignPlayerClass} from '../adyd-campaign-player-class/adyd-campaign-player-class';
 import {AdydNavTab, AdydTab} from '@gilmith/components';
+import {AdydCampaignMonsters} from '../adyd-campaign-monsters/adyd-campaign-monsters';
+import {AdydCampaignNpc} from '../adyd-campaign-npc/adyd-campaign-npc';
 
 @Component({
   imports: [
@@ -23,7 +25,9 @@ import {AdydNavTab, AdydTab} from '@gilmith/components';
     ReactiveFormsModule,
     AdydCampaignSummary,
     AdydCampaignRaces,
-    AdydCampaignPlayerClass
+    AdydCampaignPlayerClass,
+    AdydCampaignMonsters,
+    AdydCampaignNpc
   ],
   selector: 'adyd-campaign-detail',
   styleUrl: './adyd-campaign-detail.css',
