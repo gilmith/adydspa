@@ -15,14 +15,16 @@ import {provideApi} from 'adydspa-api-client';
 import {AuthServiceImpl} from './service/auth-service';
 import {CampaignGateway} from './service/campaign/campaign.gateway';
 import {CampaignApiGateway} from './service/campaign/campaign-api.gateway';
-import {CampaignFormAdapter} from './service/campaign/campaign-form.adapter';
 import {RacesGateway} from './service/races/races.gateway';
 import {RaceApiGateway} from './service/races/race-api.gateway';
 import {PlayerClassGateway} from './service/player-class/player-class.gateway';
 import {PlayerClassApiGateway} from './service/player-class/player-class-api.gateway';
-import {API_APPLICATIONS, AUTH_SERVICE} from '@gilmith/components';
+import {AUTH_SERVICE} from '@gilmith/components';
 import {PermissionGateway} from './service/permission/permission.gateway.ts';
 import {PermissionApiGateway} from './service/permission/permission-api.gateway.ts';
+import {provideStore} from '@ngrx/store';
+import {campaignReducer} from './redux/campaign/campaign.reducer';
+import {provideStoreDevtools} from "@ngrx/store-devtools";
 
 
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
@@ -58,8 +60,11 @@ export const appConfig: ApplicationConfig = {
     provideApi({
       basePath: 'http://localhost:10000',
     }),
+    provideStore({campaignReducer}),
+    provideStoreDevtools({
+      maxAge: 25
+    }),
     {provide: AUTH_SERVICE, useClass: AuthServiceImpl},
-    {provide: API_APPLICATIONS, useClass: CampaignFormAdapter},
     {provide: CampaignGateway, useClass: CampaignApiGateway},
     {provide: RacesGateway, useClass: RaceApiGateway},
     {provide: PlayerClassGateway, useClass: PlayerClassApiGateway},

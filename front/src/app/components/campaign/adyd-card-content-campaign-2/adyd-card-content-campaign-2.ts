@@ -1,13 +1,9 @@
 import {Component, computed, effect, inject, input, signal, Signal} from '@angular/core';
-import {
-  AdminDirective
-} from '@gilmith/components';
-import {
-  PlayerDirective
-} from '@gilmith/components';
+import {AdminDirective, CardItem, PlayerDirective} from '@gilmith/components';
 import {Router} from '@angular/router';
-import {CardItem} from '@gilmith/components';
 import {DeleteCampaignInteractor} from '../../../service/campaign/interactors/campaign/delete-campaign.interactor';
+import {Store} from '@ngrx/store';
+import {deleteCampaign} from '../../../redux/campaign/campaign.action';
 
 @Component({
   imports: [
@@ -31,6 +27,7 @@ export class AdydCardContentCampaign2 {
   public readonly deleteResult = signal<boolean | null>(null);
   /** Señal del resultado de la última petición de borrado; `null` = sin petición en curso. */
   private readonly pendingDelete = signal<Signal<boolean | null> | null>(null);
+  private readonly store = inject(Store);
 
   constructor() {
     effect(() => {
@@ -40,6 +37,9 @@ export class AdydCardContentCampaign2 {
       }
       const value = pending();
       if (value !== null) {
+        if (value) {
+          this.store.dispatch(deleteCampaign({id: this.id()}));
+        }
         this.deleteResult.set(value);
       }
     });
