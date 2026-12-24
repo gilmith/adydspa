@@ -1,11 +1,11 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import {State} from './campaign.reducer';
+import {State, campaignReduxFeatureKey} from './campaign.reducer';
 import {RaceAndRaceCampaign} from '../../service/races/races.model';
 import {PlayerClassAndCampaign} from '../../service/player-class/player-class.model';
 
 
 /* ── Selectores ─────────────────────────────────────────────────────────── */
-export const selectCampaignState = createFeatureSelector<State>('campaignReducer');
+export const selectCampaignState = createFeatureSelector<State>(campaignReduxFeatureKey);
 export const selectCampaigns = createSelector(selectCampaignState, (state) => state.campaigns);
 
 /* Razas: piezas crudas + compuesta (forma RaceAndRaceCampaign para la tab) */

@@ -1,0 +1,25 @@
+<div class="container">
+  <ng-template #selectbarTemplate>
+    <adyd-nav-bar-custom [selectArray]="this.selectOptions()"
+                         // [buttonArray]="this.createRace()" (buttonClick)="this.createNewRace($event)"
+    ></adyd-nav-bar-custom>
+  </ng-template>
+
+  <ng-template #cardTemplate let-item>
+    <adyd-card [id]="item.id">
+<!--      <adyd-card-content-campaign-2-->
+<!--        [cardItemInput]="item"-->
+<!--        [id]="item.id"-->
+<!--        [showButtons]="false">-->
+<!--      </adyd-card-content-campaign-2>-->
+    </adyd-card>
+  </ng-template>
+
+  <adyd-grid
+    [selectbar]="selectbarTemplate"
+    [card]="cardTemplate"
+    [cardItems]="this.cardItems()"
+    (itemOpen)="onItemOpen($event)"
+  ></adyd-grid>
+
+</div>

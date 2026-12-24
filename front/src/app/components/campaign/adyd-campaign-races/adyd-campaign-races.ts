@@ -7,7 +7,7 @@ import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors
 import {AdydChip, AdydChipItem, AdydSpinner} from '@gilmith/components';
 import {updateRaces} from '../../../redux/campaign/campaign.action';
 import {Store} from '@ngrx/store';
-import {selectRaceData} from '../../../redux/campaign/campaign.selector.selectors';
+import {selectRaceData} from '../../../redux/campaign/campaign.selectors';
 import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({

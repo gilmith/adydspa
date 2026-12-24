@@ -5,10 +5,10 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {AdydCard, AdydGrid, AdydModal, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
 import {ModalService} from '../../../service/modal-service';
 import {Campaign} from '../../../service/campaign/campaign.model';
-import {CampaignFormlyService} from '../adyd-campaign-forms/campaign-formly.service';
+import {CampaignFormlyService} from '../../../service/campaign/campaign-formly.service';
 import {AdydNewCampaign} from '../adyd-new-campaign/adyd-new-campaign';
 import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
-import {selectCampaigns} from '../../../redux/campaign/campaign.selector.selectors';
+import {selectCampaigns} from '../../../redux/campaign/campaign.selectors';
 
 @Component({
   selector: 'adyd-adyd-campaign-grid',

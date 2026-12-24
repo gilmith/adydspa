@@ -1,5 +1,5 @@
 import {Service} from '@angular/core';
-import {Campaign} from '../../../service/campaign/campaign.model';
+import {Campaign} from './campaign.model';
 import {FormlyFieldConfig} from '@ngx-formly/core';
 import {FormlySelectOption} from '@ngx-formly/core/select';
 import {distinctUntilChanged, tap} from 'rxjs';

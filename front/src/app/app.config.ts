@@ -23,7 +23,6 @@ import {AUTH_SERVICE} from '@gilmith/components';
 import {PermissionGateway} from './service/permission/permission.gateway.ts';
 import {PermissionApiGateway} from './service/permission/permission-api.gateway.ts';
 import {provideStore} from '@ngrx/store';
-import {campaignReducer} from './redux/campaign/campaign.reducer';
 import {provideStoreDevtools} from "@ngrx/store-devtools";
 
 
@@ -60,7 +59,7 @@ export const appConfig: ApplicationConfig = {
     provideApi({
       basePath: 'http://localhost:10000',
     }),
-    provideStore({campaignReducer}),
+    provideStore(),
     provideStoreDevtools({
       maxAge: 25
     }),

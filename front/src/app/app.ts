@@ -14,7 +14,7 @@ interface PermissionRoute {
  */
 const PERMISSION_ROUTES: Readonly<Record<string, PermissionRoute>> = {
   CAMPAIGN_ADMIN: {label: 'Campaigns', link: 'campaign'},
-  RACE_ADMIN: {label: 'Races', link: '/race'},
+  RACE_ADMIN: {label: 'Races', link: 'races'},
   PLAYER_CLASS_ADMIN: {label: 'PlayerClass', link: '/playerclass'},
 };
 

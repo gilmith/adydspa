@@ -1,5 +1,6 @@
 import {Routes} from '@angular/router';
 import {getAllCampaignResolver} from './components/campaign/campaign-resolver';
+import {getAllRacesResolver} from './components/races/adyd-races.resolver';
 
 export const routes: Routes = [
   {
@@ -19,6 +20,15 @@ export const routes: Routes = [
         .then(m => m.routes),
     resolve: {
       campaigns: getAllCampaignResolver
+    }
+  },
+  {
+    path: 'races',
+    loadChildren: () =>
+      import('./components/races/races-router')
+        .then(m => m.routes),
+    resolve: {
+      races: getAllRacesResolver
     }
   }
 ];

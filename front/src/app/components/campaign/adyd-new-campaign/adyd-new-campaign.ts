@@ -1,6 +1,6 @@
 import {Component, computed, effect, inject, output, signal, Signal} from '@angular/core';
 import {FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {CampaignFormlyService} from '../adyd-campaign-forms/campaign-formly.service';
+import {CampaignFormlyService} from '../../../service/campaign/campaign-formly.service';
 import {AdydForm, AdydFormSideDirective, AdydImgEditable} from '@gilmith/components';
 import {FormlyFieldConfig} from '@ngx-formly/core';
 import {ToastService} from '../../../service/toast-service';

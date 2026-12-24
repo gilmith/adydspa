@@ -1,4 +1,4 @@
-import {createFeatureSelector, createSelector, createReducer, on} from '@ngrx/store';
+import {createReducer, on} from '@ngrx/store';
 import {Campaign, CampaignRaceModel} from '../../service/campaign/campaign.model';
 import {
   createCampaign,
@@ -8,8 +8,12 @@ import {
   updatePlayerClass,
   updateRaces
 } from './campaign.action';
-import {RaceAndRaceCampaign, RaceModel} from '../../service/races/races.model';
-import {CampaignPlayerClassModel, PlayerClassAndCampaign, PlayerClassModel} from '../../service/player-class/player-class.model';
+import {RaceModel} from '../../service/races/races.model';
+import {CampaignPlayerClassModel, PlayerClassModel} from '../../service/player-class/player-class.model';
+
+
+export const campaignReduxFeatureKey = 'campaignRedux';
+
 
 export interface State {
   campaigns: Campaign[];

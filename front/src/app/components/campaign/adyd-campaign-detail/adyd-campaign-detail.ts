@@ -11,7 +11,7 @@ import {AdydNavTab, AdydTab} from '@gilmith/components';
 import {AdydCampaignMonsters} from '../adyd-campaign-monsters/adyd-campaign-monsters';
 import {AdydCampaignNpc} from '../adyd-campaign-npc/adyd-campaign-npc';
 import {Store} from '@ngrx/store';
-import {selectPlayerClassData, selectRaceData} from '../../../redux/campaign/campaign.selector.selectors';
+import {selectPlayerClassData, selectRaceData} from '../../../redux/campaign/campaign.selectors';
 
 @Component({
   imports: [
