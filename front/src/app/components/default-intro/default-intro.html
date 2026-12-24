@@ -5,6 +5,57 @@
   </header>
 
   <article class="mb-4">
+    <h2 class="h5">2026-12-24 · b30589b</h2>
+    <p class="mb-3">primera version de las pantallas de razas.</p>
+
+    <h3 class="h6 text-uppercase text-body-secondary">Componentes</h3>
+    <ul class="list-unstyled mb-3">
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-detail/adyd-campaign-detail.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-grid/campaign-grid.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-races/adyd-campaign-races.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-new-campaign/adyd-new-campaign.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/components/campaign/campaign-router.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races-grid/adyd-races-grid.css</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races-grid/adyd-races-grid.html</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races-grid/adyd-races-grid.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races.resolver.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/components/races/races-router.ts</code> — añadido.</li>
+    </ul>
+
+    <h3 class="h6 text-uppercase text-body-secondary">Servicios y lógica de negocio</h3>
+    <ul class="list-unstyled mb-3">
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-forms/campaign-formly.service.ts</code> — renombrado a <code>front/src/app/service/campaign/campaign-formly.service.ts</code>.</li>
+      <li class="mb-1"><code>front/src/app/service/races/races-formly.ts</code> — añadido.</li>
+    </ul>
+
+    <h3 class="h6 text-uppercase text-body-secondary">Configuración y dependencias</h3>
+    <ul class="list-unstyled mb-3">
+      <li class="mb-1"><code>front/src/app/app-routing.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/app.config.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/app.ts</code> — modificado.</li>
+    </ul>
+
+    <h3 class="h6 text-uppercase text-body-secondary">Tests</h3>
+    <ul class="list-unstyled mb-3">
+      <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-forms/campaign-formly.service.spec.ts</code> — renombrado a <code>front/src/app/service/campaign/campaign-formly.service.spec.ts</code>.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races-grid/adyd-races-grid.spec.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/components/races/adyd-races.resolver-resolver.spec.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/redux/races/races.redux.reducer.spec.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/redux/races/races.selector.selectors.spec.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/service/races/races-formly.spec.ts</code> — añadido.</li>
+    </ul>
+
+    <h3 class="h6 text-uppercase text-body-secondary">Otros</h3>
+    <ul class="list-unstyled mb-0">
+      <li class="mb-1"><code>front/src/app/redux/campaign/campaign.reducer.ts</code> — modificado.</li>
+      <li class="mb-1"><code>front/src/app/redux/campaign/campaign.selector.selectors.ts</code> — renombrado a <code>front/src/app/redux/campaign/campaign.selectors.ts</code>.</li>
+      <li class="mb-1"><code>front/src/app/redux/races/races.actions.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/redux/races/races.reducer.ts</code> — añadido.</li>
+      <li class="mb-1"><code>front/src/app/redux/races/races.selectors.ts</code> — añadido.</li>
+    </ul>
+  </article>
+
+  <article class="mb-4">
     <h2 class="h5">2026-12-09 · ca1a964</h2>
     <p class="mb-3">menú lateral con los permisos por RBAC para admin.</p>
 
@@ -32,7 +83,7 @@
     </ul>
 
     <h3 class="h6 text-uppercase text-body-secondary">Tests</h3>
-    <ul class="list-unstyled mb-3">
+    <ul class="list-unstyled mb-0">
       <li class="mb-1"><code>front/src/app/components/default-intro/default-intro.spec.ts</code> — añadido.</li>
       <li class="mb-1"><code>front/src/app/service/permission/permission-api.gateway.spec.ts</code> — añadido.</li>
       <li class="mb-1"><code>front/src/app/service/permission/permission.interactor.spec.ts</code> — añadido.</li>
@@ -69,7 +120,7 @@
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/del-race-to-campaing.interactor.ts.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/races/del-race-to-campaign.interactor.ts</code>.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/delete-campaign.interactor.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/campaign/delete-campaign.interactor.ts</code>.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/get-campaign.interactor.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/campaign/get-campaign.interactor.ts</code>.</li>
-      <li class="mb-1"><code>front/src/app/service/campaign/interactors/get-campaigns.interactor.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/campaigns/get-campaigns.interactor.ts</code>.</li>
+      <li class="mb-1"><code>front/src/app/service/campaign/interactors/get-campaigns.interactor.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/campaign/get-campaigns.interactor.ts</code>.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/get-race-by-campaign.interactor.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/races/get-race-by-campaign.interactor.ts</code>.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/player-class/add-player-class-to-campaign.interactor.ts</code> — añadido.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/player-class/del-player-class-to-campaign.interactor.ts</code> — añadido.</li>
@@ -95,7 +146,7 @@
     </ul>
 
     <h3 class="h6 text-uppercase text-body-secondary">Tests</h3>
-    <ul class="list-unstyled mb-3">
+    <ul class="list-unstyled mb-0">
       <li class="mb-1"><code>front/src/app/components/campaign/adyd-campaign-player-class/adyd-campaign-player-class.spec.ts</code> — añadido.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/add-race-to-campaign.interactor.ts.spec.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/races/add-race-to-campaign.interactor.spec.ts</code>.</li>
       <li class="mb-1"><code>front/src/app/service/campaign/interactors/del-race-to-campaing.interactor.ts.spec.ts</code> — renombrado a <code>front/src/app/service/campaign/interactors/races/del-race-to-campaign.interactor.spec.ts</code>.</li>
