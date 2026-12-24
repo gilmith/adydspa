@@ -1,12 +1,11 @@
 <div class="container">
   <ng-template #selectbarTemplate>
-    <adyd-nav-bar-custom [selectArray]="this.selectOptions()" [buttonArray]="this.createCampaign()" (buttonClick)="this.captureEvent($event)"
+    <adyd-nav-bar-custom [selectArray]="this.selectOptions()" [buttonArray]="this.createCampaign()" (buttonClick)="this.createNewCampaign($event)"
     ></adyd-nav-bar-custom>
   </ng-template>
 
   <ng-template #cardTemplate let-item>
     <adyd-card [id]="item.id">
-      <!-- TODO cambiar lo por img tal cual porque al final el servicio de modal es el que va a generarlo -->
       <adyd-card-content-campaign-2
         [cardItemInput]="item"
         [id]="item.id"

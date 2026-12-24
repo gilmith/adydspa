@@ -1,12 +1,14 @@
-import {Component, computed, effect, inject, output, signal, Signal, viewChild} from '@angular/core';
+import {Component, computed, effect, inject, output, signal, Signal} from '@angular/core';
 import {FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {CampaignFormlyService} from '../campaign-formly.service';
+import {CampaignFormlyService} from '../adyd-campaign-forms/campaign-formly.service';
 import {AdydForm, AdydFormSideDirective, AdydImgEditable} from '@gilmith/components';
 import {FormlyFieldConfig} from '@ngx-formly/core';
 import {ToastService} from '../../../service/toast-service';
 import {CreateCampaignInteractor} from '../../../service/campaign/interactors/campaign/create-campaign.interactor';
 import {Campaign, CreateCampaignInput} from '../../../service/campaign/campaign.model';
 import {Router} from '@angular/router';
+import {Store} from '@ngrx/store';
+import {createCampaign} from '../../../redux/campaign/campaign.action';
 
 @Component({
   imports: [
@@ -23,7 +25,7 @@ import {Router} from '@angular/router';
 })
 export class AdydNewCampaign {
 
-  /** Valores del formulario; `campaign-grid` la usa para cerrar el modal. */
+  /** Valores del formulario; `adyd-campaign-grid` la usa para cerrar el modal. */
   public readonly close = output<Record<string, unknown>>();
 
   public formGroup: FormGroup = new FormGroup({});
@@ -51,6 +53,7 @@ export class AdydNewCampaign {
   private readonly newCampaignInteractor = inject(CreateCampaignInteractor);
   private readonly toast = inject(ToastService);
   private readonly route = inject(Router);
+  private readonly store = inject(Store);
   /**
    * Señal devuelta por `executeAsSignal()` en el último "save" (`null` mientras
    * no se ha lanzado ninguna creación). Se guarda para poder leerla dentro de
@@ -67,7 +70,7 @@ export class AdydNewCampaign {
      * ejecutar con la campaña creada; si la petición falla, la señal relanza
      * el error al leerla, de ahí el `try`/`catch` con toast. Solo al resolver
      * con campaña se navega a su detalle y se emite `close` (para que
-     * `campaign-grid` cierre el modal).
+     * `adyd-campaign-grid` cierre el modal).
      */
     effect(() => {
       const result = this.creation();
@@ -88,6 +91,7 @@ export class AdydNewCampaign {
       }
 
       if (campaign !== null) {
+        this.store.dispatch(createCampaign({campaign}));
         void this.route.navigate(['/campaign', campaign.id]);
         this.closeEvent();
       }
@@ -108,7 +112,6 @@ export class AdydNewCampaign {
     if (!this.formGroup.valid) {
       return;
     }
-
     this.creation.set(this.newCampaignInteractor.executeAsSignal(this.buildCreateInput()));
   }
 

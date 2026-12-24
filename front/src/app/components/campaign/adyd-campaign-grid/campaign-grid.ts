@@ -1,16 +1,17 @@
-import {Component, ComponentRef, computed, effect, ElementRef, inject, input, signal, viewChild} from '@angular/core';
+import {Component, ComponentRef, computed, effect, inject, signal} from '@angular/core';
 import {Router} from '@angular/router';
-
+import {Store} from '@ngrx/store';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {AdydCard, AdydGrid, AdydModal, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
-
 import {ModalService} from '../../../service/modal-service';
-import {CampaignPage} from '../../../service/campaign/campaign.model';
-import {CampaignFormlyService} from '../campaign-formly.service';
+import {Campaign} from '../../../service/campaign/campaign.model';
+import {CampaignFormlyService} from '../adyd-campaign-forms/campaign-formly.service';
 import {AdydNewCampaign} from '../adyd-new-campaign/adyd-new-campaign';
 import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
+import {selectCampaigns} from '../../../redux/campaign/campaign.selector.selectors';
 
 @Component({
-  selector: 'adyd-campaign-grid',
+  selector: 'adyd-adyd-campaign-grid',
   templateUrl: './campaign-grid.html',
   styleUrl: './campaign-grid.css',
   imports: [
@@ -27,9 +28,14 @@ export class CampaignGrid {
   private readonly campaignFormly = inject(CampaignFormlyService);
   private readonly modalService = inject(ModalService);
   private readonly router = inject(Router);
+  private readonly store = inject(Store);
 
   // ── Estado del componente ──────────────────────────
-  protected readonly campaigns = input<CampaignPage | undefined>(undefined);
+  /** Campañas desde el store: el borrado (y cualquier mutación) actualiza la grid al instante. */
+  protected readonly campaigns = toSignal(
+    this.store.select(selectCampaigns),
+    {initialValue: [] as Campaign[]}
+  );
 
   /** Campaña seleccionada en la grid; su contenido se abre en el diálogo. */
   protected readonly selected = signal<CardItem | null>(null);
@@ -56,7 +62,7 @@ export class CampaignGrid {
 
 
   private readonly cardItems = computed(() =>
-    (this.campaigns()?.content ?? []).map(campaign => ({
+    this.campaigns().map(campaign => ({
       id: campaign.id,
       url: campaign.imageUrl ?? '',
       title: campaign.name,
@@ -67,19 +73,20 @@ export class CampaignGrid {
   /** Opciones del select de campañas mostrado en la barra. */
   private readonly selectOptions = computed(() =>
     this.campaignFormly.campaignToSelectFormlyFieldConfig(
-      (this.campaigns()?.content ?? []),
+      this.campaigns(),
       this.onCampaignSelection
     )
   );
 
   protected readonly createCampaign = signal<NavBarButton[]>(this.createNavButtonNewCampaign());
 
-  private onCampaignSelection(campaignId: number | null): void {
+  /** Arrow property: conserva `this` porque el service invoca el callback sin receptor. */
+  private readonly onCampaignSelection = (campaignId: number | null): void => {
     // DEBUG temporal: quita este log al confirmar la selección.
-    console.log('[campaign-grid] onCampaignSelection', campaignId, this.selectedCampaignId());
+    console.log('[adyd-campaign-grid] onCampaignSelection', campaignId);
     this.selectedCampaignId.set(campaignId);
     void this.router.navigate(['/campaign', campaignId]);
-  }
+  };
 
   /** Botón de "new Campaign" para abrir el modal de creación. */
   private createNavButtonNewCampaign(): NavBarButton[] {
@@ -93,12 +100,7 @@ export class CampaignGrid {
     return [newCampaignButton];
   }
 
-  // ── Diálogo de campaña seleccionada ────────────────
-  protected open(card: CardItem): void {
-    this.selected.set(card);
-  }
-
-  protected captureEvent($event: NavBarButton): void {
+  protected createNewCampaign($event: NavBarButton): void {
     if ($event?.action === 'createNewCampaign') {
       const {dialogRef, contentRef} = this.modalService.open(AdydNewCampaign, {'title': 'New Campaign'});
       contentRef?.instance.close.subscribe(() => dialogRef.instance.close());
