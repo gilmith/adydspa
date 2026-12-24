@@ -2,18 +2,16 @@ import {Component, ComponentRef, computed, effect, inject, signal} from '@angula
 import {Router} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {toSignal} from '@angular/core/rxjs-interop';
-
 import {AdydCard, AdydGrid, AdydModal, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
-
 import {ModalService} from '../../../service/modal-service';
 import {Campaign} from '../../../service/campaign/campaign.model';
-import {selectCampaigns} from '../../../redux/campaign/campaign.reducer';
-import {CampaignFormlyService} from '../campaign-formly.service';
+import {CampaignFormlyService} from '../adyd-campaign-forms/campaign-formly.service';
 import {AdydNewCampaign} from '../adyd-new-campaign/adyd-new-campaign';
 import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
+import {selectCampaigns} from '../../../redux/campaign/campaign.selector.selectors';
 
 @Component({
-  selector: 'adyd-campaign-grid',
+  selector: 'adyd-adyd-campaign-grid',
   templateUrl: './campaign-grid.html',
   styleUrl: './campaign-grid.css',
   imports: [
@@ -82,12 +80,13 @@ export class CampaignGrid {
 
   protected readonly createCampaign = signal<NavBarButton[]>(this.createNavButtonNewCampaign());
 
-  private onCampaignSelection(campaignId: number | null): void {
+  /** Arrow property: conserva `this` porque el service invoca el callback sin receptor. */
+  private readonly onCampaignSelection = (campaignId: number | null): void => {
     // DEBUG temporal: quita este log al confirmar la selección.
-    console.log('[campaign-grid] onCampaignSelection', campaignId, this.selectedCampaignId());
+    console.log('[adyd-campaign-grid] onCampaignSelection', campaignId);
     this.selectedCampaignId.set(campaignId);
     void this.router.navigate(['/campaign', campaignId]);
-  }
+  };
 
   /** Botón de "new Campaign" para abrir el modal de creación. */
   private createNavButtonNewCampaign(): NavBarButton[] {
@@ -101,7 +100,7 @@ export class CampaignGrid {
     return [newCampaignButton];
   }
 
-  protected captureEvent($event: NavBarButton): void {
+  protected createNewCampaign($event: NavBarButton): void {
     if ($event?.action === 'createNewCampaign') {
       const {dialogRef, contentRef} = this.modalService.open(AdydNewCampaign, {'title': 'New Campaign'});
       contentRef?.instance.close.subscribe(() => dialogRef.instance.close());

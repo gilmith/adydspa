@@ -7,6 +7,7 @@ import {FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {CampaignGateway} from '../../../service/campaign/campaign.gateway';
 import {DatePipe} from '@angular/common';
 import {AdydForm, AdydImgEditable} from '@gilmith/components';
+import {UpdateCampaignInteractor} from '../../../service/campaign/interactors/campaign/update-campaign.interactor';
 
 @Component({
   imports: [
@@ -34,7 +35,7 @@ export class AdydCampaignSummary {
     };
   });
   public detailFormGroup: FormGroup = new FormGroup({});
-  protected campaignGateway = inject(CampaignGateway);
+  private updateInterActor = inject(UpdateCampaignInteractor);
   protected disabled = signal<boolean>(true);
   protected model = computed<Record<string, unknown>>(() => this.initialModel());
   protected formFields = computed<FormlyFieldConfig[]>(() => [
@@ -74,21 +75,16 @@ export class AdydCampaignSummary {
       description: values.description ?? campaign.description,
     };
 
-    // Solo añadir image si hay valor
     if (values.image && values.image !== campaign.imageUrl) {
       updateInput.image = values.image;
     }
 
-    console.log('Update input:', updateInput);
     this.detailFormGroup.markAsDirty();
-    this.campaignGateway.update(updateInput).subscribe(newValue => {console.log(newValue)});
+    this.updateInterActor.execute(updateInput);
   }
 
   public setEditable() {
     this.disabled.update((v) => !v);
   }
 
-  protected getData($event: number) {
-    console.log($event);
-  }
 }

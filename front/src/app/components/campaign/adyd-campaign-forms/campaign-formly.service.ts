@@ -1,5 +1,5 @@
 import {Service} from '@angular/core';
-import {Campaign} from '../../service/campaign/campaign.model';
+import {Campaign} from '../../../service/campaign/campaign.model';
 import {FormlyFieldConfig} from '@ngx-formly/core';
 import {FormlySelectOption} from '@ngx-formly/core/select';
 import {distinctUntilChanged, tap} from 'rxjs';
@@ -25,7 +25,7 @@ export class CampaignFormlyService {
 
     return [{
       type: 'select',
-      key: 'campaingId',
+      key: 'campaignId',
       className: 'adnd-select-top',
       props: {
         label: 'Campaign',
@@ -70,4 +70,33 @@ export class CampaignFormlyService {
       }
     ];
   }
+
+  // updateCampaignForm() : FormlyFieldConfig[] {
+  //   return [
+  //     {
+  //       key: 'name',
+  //       type: 'input',
+  //       props: {
+  //         label: 'Campaign Title',
+  //         required: true,
+  //         disabled: this.disabled()
+  //       },
+  //       expressions: {
+  //         'props.disabled': () => this.disabled()
+  //       }
+  //     },
+  //     {
+  //       key: 'description',
+  //       type: 'input',
+  //       props: {
+  //         label: 'Campaign Description',
+  //         required: true,
+  //         disabled: this.disabled()
+  //       },
+  //       expressions: {
+  //         'props.disabled': () => this.disabled()
+  //       }
+  //     }
+  //   ]
+  // }
 }

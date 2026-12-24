@@ -5,6 +5,10 @@ import {CampaignRaceModel} from '../../../service/campaign/campaign.model';
 import {AddRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/add-race-to-campaign.interactor';
 import {DelRaceToCampaignInteractor} from '../../../service/campaign/interactors/races/del-race-to-campaign.interactor';
 import {AdydChip, AdydChipItem, AdydSpinner} from '@gilmith/components';
+import {updateRaces} from '../../../redux/campaign/campaign.action';
+import {Store} from '@ngrx/store';
+import {selectRaceData} from '../../../redux/campaign/campaign.selector.selectors';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [
@@ -26,6 +30,7 @@ export class AdydCampaignRaces {
   private raceItemsBck?: CampaignRaceModel;
   private readonly addRaceToCampaignInteractor = inject(AddRaceToCampaignInteractor);
   private readonly delRaceToCampaignInteractor = inject(DelRaceToCampaignInteractor);
+  private readonly store = inject(Store);
 
   constructor() {
     effect(() => {
@@ -83,15 +88,34 @@ export class AdydCampaignRaces {
     const removed = this.raceItemsBck?.races.filter(
       race => !currentIds.has(race.id)
     ) ?? [];
-    if(added.length > 0) {
-      added.forEach(race => {
+    if (added.length > 0) {
+      const pendientes = [...added];
+      while (pendientes.length > 0) {
+        const chip = pendientes.shift()!;
+        //Busca la raza por id y actualiza el store
+        const race = this.allItemsBck?.find(r => r.id === chip.id);
+        if (!race) continue;
         this.addRaceToCampaignInteractor.execute(this.campaignId(), race.id);
-      })
+        const campaignRace: CampaignRaceModel = {
+          campaignName: this.raceItemsBck?.campaignName ?? '',
+          races: [...(this.raceItemsBck?.races ?? []), race]
+        };
+        this.raceItemsBck = campaignRace;
+        this.store.dispatch(updateRaces({ allRaces: this.allItemsBck ?? [], campaignRace }));
+      }
     }
-    if(removed.length > 0) {
-      removed.forEach(race => {
-        this.delRaceToCampaignInteractor.execute(this.campaignId(),race.id);
-      })
+    if (removed.length > 0) {
+      const pendientes = [...removed];
+      while (pendientes.length > 0) {
+        const race = pendientes.shift()!;
+        this.delRaceToCampaignInteractor.execute(this.campaignId(), race.id);
+        const campaignRace: CampaignRaceModel = {
+          campaignName: this.raceItemsBck?.campaignName ?? '',
+          races: (this.raceItemsBck?.races ?? []).filter(r => r.id !== race.id)
+        };
+        this.raceItemsBck = campaignRace;
+        this.store.dispatch(updateRaces({ allRaces: this.allItemsBck ?? [], campaignRace }));
+      }
     }
   }
 }
