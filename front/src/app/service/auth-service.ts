@@ -33,9 +33,7 @@ export class AuthServiceImpl implements AuthService {
   }
 
   logout(): void {
-    this.keycloak.logout({redirectUri: '/login', logoutMethod: "POST"}).then(r => {
-      console.log(JSON.stringify(r));
-    })
+    this.keycloak.logout();
   }
 
   getUser(): string {

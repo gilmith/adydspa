@@ -7,7 +7,10 @@ import {ModalService} from '../../../service/modal-service';
 import {Campaign} from '../../../service/campaign/campaign.model';
 import {CampaignFormlyService} from '../../../service/campaign/campaign-formly.service';
 import {AdydNewCampaign} from '../adyd-new-campaign/adyd-new-campaign';
-import {AdydCardContentCampaign2} from '../adyd-card-content-campaign-2/adyd-card-content-campaign-2';
+import {AdydCardContent} from '../../share/adyd-card-content/adyd-card-content';
+import {ADYD_CARD_CONTENT_CONTEXT, CardContentInterface} from '../../share/adyd-card-content/card.content.interface';
+import {DeleteCampaignInteractor} from '../../../service/campaign/interactors/campaign/delete-campaign.interactor';
+import {deleteCampaign} from '../../../redux/campaign/campaign.action';
 import {selectCampaigns} from '../../../redux/campaign/campaign.selectors';
 
 @Component({
@@ -16,11 +19,22 @@ import {selectCampaigns} from '../../../redux/campaign/campaign.selectors';
   styleUrl: './campaign-grid.css',
   imports: [
     AdydCard,
-    AdydCardContentCampaign2,
+    AdydCardContent,
     AdydNavBarCustom,
     AdydGrid
   ],
-  providers: [ModalService]
+  providers: [
+    ModalService,
+    {
+      provide: ADYD_CARD_CONTENT_CONTEXT,
+      useFactory: (router: Router, deleteCampaignInteractor: DeleteCampaignInteractor): CardContentInterface => ({
+        onEdit: id => void router.navigate(['/campaign', id]),
+        onDelete: id => deleteCampaignInteractor.executeAsSignal(id),
+        onSelected: () => {},
+      }),
+      deps: [Router, DeleteCampaignInteractor],
+    },
+  ],
 })
 export class CampaignGrid {
 
@@ -44,7 +58,10 @@ export class CampaignGrid {
   protected readonly selectedCampaignId = signal<number | null>(null);
 
   /** Contenido del modal de campaña abierto; su señal `deleteResult` se lee de forma reactiva. */
-  private readonly campaignContent = signal<ComponentRef<AdydCardContentCampaign2> | null>(null);
+  private readonly campaignContent = signal<ComponentRef<AdydCardContent> | null>(null);
+
+  /** Id de la campaña cuyo contenido está abierto en el modal; se despacha su borrado al confirmar. */
+  private readonly pendingDeleteId = signal<number | null>(null);
 
   /** Diálogo del modal de campaña abierto, para cerrarlo tras un borrado correcto. */
   private readonly campaignDialog = signal<ComponentRef<AdydModal> | null>(null);
@@ -53,9 +70,14 @@ export class CampaignGrid {
     // Señal-nativo: se LEE deleteResult() de forma reactiva, sin suscripción.
     effect(() => {
       if (this.campaignContent()?.instance.deleteResult() === true) {
+        const id = this.pendingDeleteId();
+        if (id !== null) {
+          this.store.dispatch(deleteCampaign({id}));
+        }
         this.campaignDialog()?.instance.close();
         this.campaignContent.set(null);
         this.campaignDialog.set(null);
+        this.pendingDeleteId.set(null);
       }
     });
   }
@@ -108,7 +130,7 @@ export class CampaignGrid {
   }
 
   protected onItemOpen($event: CardItem) {
-    const {dialogRef, contentRef} = this.modalService.open(AdydCardContentCampaign2, {
+    const {dialogRef, contentRef} = this.modalService.open(AdydCardContent, {
       title: $event.title,
       inputs: {
         id: $event.id,
@@ -116,6 +138,7 @@ export class CampaignGrid {
         cardItemInput: $event
       }
     });
+    this.pendingDeleteId.set($event.id);
     this.campaignContent.set(contentRef ?? null);
     this.campaignDialog.set(dialogRef);
   }

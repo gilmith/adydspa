@@ -1,21 +1,18 @@
-import {Component, computed, effect, inject, numberAttribute, signal} from '@angular/core';
+import {Component, computed, inject, signal} from '@angular/core';
 import {AdydCard, AdydGrid, AdydNavBarCustom, CardItem, NavBarButton} from '@gilmith/components';
-import {AdydCardContentCampaign2} from '../../campaign/adyd-card-content-campaign-2/adyd-card-content-campaign-2';
-import {FormlyFieldConfig, FormlyFieldProps} from '@ngx-formly/core';
 import {Store} from '@ngrx/store';
 import {selectAllRaces} from '../../../redux/races/races.selectors';
 import {toSignal} from '@angular/core/rxjs-interop';
-import {Campaign} from '../../../service/campaign/campaign.model';
 import {RaceModel} from '../../../service/races/races.model';
-import {CampaignFormlyService} from '../../../service/campaign/campaign-formly.service';
 import {RacesFormly} from '../../../service/races/races-formly';
+import {AdydCardContent} from '../../share/adyd-card-content/adyd-card-content';
 
 @Component({
   imports: [
     AdydCard,
-    AdydCardContentCampaign2,
     AdydGrid,
-    AdydNavBarCustom
+    AdydNavBarCustom,
+    AdydCardContent
   ],
   selector: 'app-adyd-races-grid',
   styleUrl: './adyd-races-grid.css',
