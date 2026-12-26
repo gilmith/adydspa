@@ -1,10 +1,8 @@
 import {inject, Injector, Service, Signal} from '@angular/core';
-import {catchError, map, Observable, of} from 'rxjs';
+import {catchError, map, of} from 'rxjs';
 import {CampaignGateway} from '../../campaign.gateway';
 import {isFiniteNumber} from '../utils';
 import {toSignal} from '@angular/core/rxjs-interop';
-import {Campaign} from '../../campaign.model';
-import {HttpResponse} from '@angular/common/http';
 
 @Service()
 export class DeleteCampaignInteractor {

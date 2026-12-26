@@ -3,6 +3,8 @@ import {CampaignRaceModel} from '../campaign/campaign.model';
 export interface RaceModel {
   id: number;
   name: string;
+  description?: string;
+  imageUrl?: string;
   lastUpdate: Date;
   lastUpdater: string
 

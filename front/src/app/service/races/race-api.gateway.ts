@@ -11,6 +11,13 @@ const API_VERSION = '2.0';
 export class RaceApiGateway implements RacesGateway {
 
 
+    delete(id: number): Observable<boolean> {
+        return  this.delete(id).pipe(
+          map(() => true)
+        );
+    }
+
+
     private api = inject(RaceControllerService)
 
     getAll(page: number, size: number, sort?: string): Observable<RaceModel[]> {
@@ -26,6 +33,8 @@ export class RaceApiGateway implements RacesGateway {
     return {
       id: dto.id,
       name: dto.name,
+      description: '',
+      imageUrl: dto.fileStoreUrl,
       lastUpdate: getLastUpdate(dto.lastUpdate),
       lastUpdater: dto.lastUpdater?? ''
     };

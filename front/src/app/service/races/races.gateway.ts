@@ -5,4 +5,6 @@ export abstract class RacesGateway {
 
   abstract getAll(page: number, size: number, sort?: string): Observable<RaceModel[]>;
 
+  abstract delete(id: number): Observable<boolean>;
+
 }

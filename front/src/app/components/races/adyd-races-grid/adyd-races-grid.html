@@ -1,7 +1,8 @@
 <div class="container">
   <ng-template #selectbarTemplate>
     <adyd-nav-bar-custom [selectArray]="this.selectOptions()"
-                         // [buttonArray]="this.createRace()" (buttonClick)="this.createNewRace($event)"
+                         [buttonArray]="this.createNavButtonNewRace()"
+                         (buttonClick)="this.createNewRace($event)"
     ></adyd-nav-bar-custom>
   </ng-template>
 
